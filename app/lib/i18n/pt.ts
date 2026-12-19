@@ -421,6 +421,8 @@ export const PT: Record<string, string> = {
   'No pudimos guardar el dispositivo:': 'Não conseguimos salvar o aparelho:',
   'No tenés permiso para agregar dispositivos al stock.': 'Você não tem permissão para adicionar aparelhos ao estoque.',
   'Precio en cuotas (según tu financiación):': 'Preço parcelado (conforme seu financiamento):',
+  'Precio sugerido': 'Preço sugerido',
+  'de margen': 'de margem',
   'Salud de batería (%)': 'Saúde da bateria (%)',
   Usar: 'Usar',
   'Ya existe una carpeta parecida. Para no crear una repetida, ¿usás una de estas?':
@@ -3622,6 +3624,12 @@ export const PT: Record<string, string> = {
   'Revisada por': 'Revisada por',
   'Se reabrió, pero no pudimos quitar la marca de revisada:': 'Foi reaberto, mas não conseguimos remover a marca de revisada:',
   'Resto mínimo para considerar mora': 'Resto mínimo para considerar em atraso',
+  'Margen sugerido al cargar stock': 'Margem sugerida ao cadastrar estoque',
+  'Interés de cada plan (3, 6 y 12 cuotas) y margen sugerido al cargar stock': 'Juros de cada plano (3, 6 e 12 parcelas) e margem sugerida ao cadastrar estoque',
+  '% sobre el costo': '% sobre o custo',
+  'Sin sugerir': 'Não sugerir',
+  'Al cargar un equipo en Stock con su costo, si todavía no escribiste un precio, te ofrecemos uno sugerido con este margen (ej.: costo 400 + 20% = precio 480). Dejalo vacío para no sugerir nada.':
+    'Ao cadastrar um aparelho no Estoque com seu custo, se você ainda não escreveu um preço, oferecemos um sugerido com esta margem (ex.: custo 400 + 20% = preço 480). Deixe vazio para não sugerir nada.',
   'Si lo que un cliente tiene vencido es igual o menor a este monto (restos de centavos), no figura en mora ni se le cuentan días de atraso.': 'Se o valor vencido de um cliente for igual ou menor que este valor (restos de centavos), ele não aparece em atraso nem contam dias de atraso.',
   'Cobros de cuotas / cuenta corriente': 'Cobranças de parcelas / conta corrente',
   'Ingresado a caja': 'Recebido no caixa',

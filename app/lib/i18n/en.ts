@@ -420,6 +420,8 @@ export const EN: Record<string, string> = {
   'No pudimos guardar el dispositivo:': "We couldn't save the device:",
   'No tenés permiso para agregar dispositivos al stock.': "You don't have permission to add devices to stock.",
   'Precio en cuotas (según tu financiación):': 'Installment price (based on your financing):',
+  'Precio sugerido': 'Suggested price',
+  'de margen': 'margin',
   'Salud de batería (%)': 'Battery health (%)',
   Usar: 'Use',
   'Ya existe una carpeta parecida. Para no crear una repetida, ¿usás una de estas?':
@@ -3621,6 +3623,12 @@ export const EN: Record<string, string> = {
   'Revisada por': 'Reviewed by',
   'Se reabrió, pero no pudimos quitar la marca de revisada:': 'It was reopened, but we could not remove the reviewed mark:',
   'Resto mínimo para considerar mora': 'Minimum remainder to count as overdue',
+  'Margen sugerido al cargar stock': 'Suggested margin when adding stock',
+  'Interés de cada plan (3, 6 y 12 cuotas) y margen sugerido al cargar stock': 'Interest for each plan (3, 6 and 12 installments) and suggested margin when adding stock',
+  '% sobre el costo': '% over cost',
+  'Sin sugerir': "Don't suggest",
+  'Al cargar un equipo en Stock con su costo, si todavía no escribiste un precio, te ofrecemos uno sugerido con este margen (ej.: costo 400 + 20% = precio 480). Dejalo vacío para no sugerir nada.':
+    "When you load a device in Stock with its cost, if you haven't written a price yet, we offer a suggested one with this margin (e.g.: cost 400 + 20% = price 480). Leave it empty to not suggest anything.",
   'Si lo que un cliente tiene vencido es igual o menor a este monto (restos de centavos), no figura en mora ni se le cuentan días de atraso.': 'If what a customer has overdue is equal to or less than this amount (leftover cents), they are not shown as overdue and no days late are counted.',
   'Cobros de cuotas / cuenta corriente': 'Installment / account collections',
   'Ingresado a caja': 'Received in cash register',

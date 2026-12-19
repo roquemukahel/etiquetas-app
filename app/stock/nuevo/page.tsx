@@ -16,16 +16,15 @@ import { tienePermiso } from '../../lib/permisos';
 import { planesActivos, valorCuota, etiquetaCuotas } from '../../lib/cuotas';
 import { simboloMoneda } from '../../lib/monedas';
 import { sanitizarDecimal, formatearMonto } from '../../lib/numeros';
+import { precioSugerido } from '../../lib/margenSugerido';
 import SelectorColorAuto from '../../SelectorColorAuto';
 import SelectorEstadoDispositivo from '../../SelectorEstadoDispositivo';
 import SelectorFinanciacion from '../../SelectorFinanciacion';
 import AvisoCanje from '../../AvisoCanje';
 import AvisoStandby from '../../AvisoStandby';
-import AvisoCompra from '../../AvisoCompra';
 import AvisoServicioTecnico from '../../AvisoServicioTecnico';
 import { reparacionesAbiertasConImei, propias, textoDeOrdenes, equipoDeOrigen, reutilizarEquipoDeOrigen, cerrarReparacionesAlPasarAlStock } from '../../lib/servicioEnStock';
 import { useCoincidenciasStandby } from '../../lib/useCoincidenciasStandby';
-import { useCoincidenciasCompra } from '../../lib/useCoincidenciasCompra';
 import { SelectorFotosNuevas } from '../../FotosDispositivo';
 import { guardarFotos, type FotoPreparada } from '../../lib/fotosDispositivo';
 import { useCoincidenciasCanje } from '../../lib/useCoincidenciasCanje';
@@ -52,6 +51,8 @@ export default function NuevoDispositivo() {
   const [proveedores, setProveedores] = useState<string[]>([]);
   const [interesCuotas, setInteresCuotas] = useState<Record<string, number> | null>(null);
   const [monedaCodigo, setMonedaCodigo] = useState('ARS');
+  // Margen sugerido (%) al cargar stock, si el negocio lo configuró en Configuración > Financiación.
+  const [margenSugerido, setMargenSugerido] = useState<number | null>(null);
   const [categoriasDispositivo, setCategoriasDispositivo] = useState<Categoria[]>([]);
   const [categoriaId, setCategoriaId] = useState('');
   // A qué sucursal se va a guardar este dispositivo — visible y editable acá
@@ -105,10 +106,21 @@ export default function NuevoDispositivo() {
         data: { user },
       } = await supabase.auth.getUser();
       if (!user) return;
-      const { data: perfil } = await supabase.from('perfiles').select('negocios ( interes_cuotas, moneda )').eq('id', user.id).single();
+      const { data: perfil } = await supabase.from('perfiles').select('negocio_id, negocios ( interes_cuotas, moneda )').eq('id', user.id).single();
       setInteresCuotas((perfil as any)?.negocios?.interes_cuotas ?? null);
       const cod = (perfil as any)?.negocios?.moneda;
       if (cod) setMonedaCodigo(cod);
+      const negId = (perfil as any)?.negocio_id;
+      if (negId) {
+        // Select aparte (no junto al de arriba): si el negocio no corrió
+        // margen_sugerido_supabase.sql todavía, esta columna no existe y no
+        // queremos que ese error tire abajo interés/moneda también.
+        const { data: marg, error: errorMarg } = await supabase.from('negocios').select('margen_sugerido_pct').eq('id', negId).maybeSingle();
+        if (!errorMarg) {
+          const margen = Number((marg as any)?.margen_sugerido_pct);
+          setMargenSugerido(Number.isFinite(margen) && margen > 0 ? margen : null);
+        }
+      }
     })();
   }, []);
 
@@ -154,8 +166,6 @@ export default function NuevoDispositivo() {
   const coincidenciasCanje = useCoincidenciasCanje(supabase, imei, modelo);
   // Igual con Standby: si ya está esperando ahí, se avisa para pasarlo al Stock desde ahí.
   const coincidenciasStandby = useCoincidenciasStandby(supabase, imei, modelo);
-  // Igual con Compras: si ya está comprado y pendiente de ingresar, se avisa para hacerlo desde ahí.
-  const coincidenciasCompra = useCoincidenciasCompra(supabase, imei, modelo);
 
   const handleGuardar = async () => {
     if (!puedeGuardar) return;
@@ -192,7 +202,6 @@ export default function NuevoDispositivo() {
     }
     if (hayCanjeConEseImei(coincidenciasCanje.porImei, imei) && !confirm(t('Este dispositivo está en Plan Canje. Si lo cargás acá queda duplicado en el Stock. ¿Cargarlo igual?'))) return;
     if (enStandbyConEseImei && !confirm(t('Este dispositivo está en Standby. Si lo cargás acá queda duplicado en el Stock. ¿Cargarlo igual?'))) return;
-    if (hayCanjeConEseImei(coincidenciasCompra.porImei, imei) && !confirm(t('Este dispositivo está en Compras, pendiente de ingresar. Si lo cargás acá queda duplicado en el Stock. ¿Cargarlo igual?'))) return;
     setGuardando(true);
     setError(null);
 
@@ -378,7 +387,6 @@ export default function NuevoDispositivo() {
             router.refresh();
           }}
         />
-        <AvisoCompra porImei={coincidenciasCompra.porImei} porModelo={coincidenciasCompra.porModelo} />
         <Campo label={t('Salud de batería (%)')} valor={bateria} onChange={setBateria} numerico />
         <SelectorColorAuto label={t('Color')} modelo={modelo} value={color} onChange={setColor} />
         <Campo label={t('Precio')} valor={precio} onChange={setPrecio} numerico />
@@ -407,6 +415,30 @@ export default function NuevoDispositivo() {
           </>
         )}
         {puedeVerCostos && <Campo label={t('Costo (lo que le pagaste al proveedor, opcional)')} valor={costo} onChange={setCosto} numerico />}
+        {(() => {
+          // Sugerencia de precio con margen sobre el costo (Configuración >
+          // Financiación). Solo aparece si el negocio configuró un margen, ya
+          // se ve el costo, y todavía no se escribió un precio a mano — así
+          // nunca pisa un precio que el vendedor ya puso.
+          if (!puedeVerCostos || precio.trim() !== '') return null;
+          const sugerido = precioSugerido(Number(costo), margenSugerido);
+          if (sugerido == null) return null;
+          const mon = simboloMoneda(monedaCodigo);
+          return (
+            <div className="rounded-xl bg-canvas dark:bg-dark-bg border border-border dark:border-dark-border px-4 py-3 text-xs text-muted dark:text-dark-text-secondary flex items-center justify-between gap-3">
+              <span>
+                {t('Precio sugerido')} ({margenSugerido}% {t('de margen')}): <strong className="text-ink dark:text-dark-text">{mon}{formatearMonto(sugerido)}</strong>
+              </span>
+              <button
+                type="button"
+                onClick={() => setPrecio(String(Math.round(sugerido * 100) / 100))}
+                className="shrink-0 rounded-lg bg-accent dark:bg-dark-accent text-white px-3 py-1.5 text-xs font-medium"
+              >
+                {t('Usar')}
+              </button>
+            </div>
+          );
+        })()}
         <Campo label={t('Proveedor (opcional)')} valor={proveedor} onChange={setProveedor} listaId="proveedores-stock" />
         <datalist id="proveedores-stock">
           {proveedores.map((p) => (

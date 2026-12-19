@@ -25,6 +25,9 @@ export default function Financiacion() {
   // "Resto mínimo para considerar mora" (negocios.mora_tolerancia, mora_fifo_supabase.sql). soportada=false si el SQL no se corrió.
   const [moraSoportada, setMoraSoportada] = useState(false);
   const [moraTolerancia, setMoraTolerancia] = useState('');
+  // Margen sugerido (%) al cargar stock (negocios.margen_sugerido_pct, margen_sugerido_supabase.sql). soportado=false si el SQL no se corrió.
+  const [margenSoportado, setMargenSoportado] = useState(false);
+  const [margenSugerido, setMargenSugerido] = useState('');
 
   useEffect(() => {
     (async () => {
@@ -48,6 +51,12 @@ export default function Financiacion() {
           setMoraSoportada(true);
           const valor = Number((tol as { mora_tolerancia: number | string | null } | null)?.mora_tolerancia);
           setMoraTolerancia(Number.isFinite(valor) && valor > 0 ? String(valor) : '');
+        }
+        const { data: marg, error: errorMarg } = await supabase.from('negocios').select('margen_sugerido_pct').eq('id', negId).maybeSingle();
+        if (!errorMarg) {
+          setMargenSoportado(true);
+          const valorMarg = Number((marg as { margen_sugerido_pct: number | string | null } | null)?.margen_sugerido_pct);
+          setMargenSugerido(Number.isFinite(valorMarg) && valorMarg > 0 ? String(valorMarg) : '');
         }
       }
       const guardado = (perfil as any)?.negocios?.interes_cuotas as Record<string, number> | null;
@@ -90,6 +99,18 @@ export default function Financiacion() {
       if (errorMora) {
         setGuardando(false);
         setError(t('No pudimos guardar:') + ' ' + errorMora.message);
+        return;
+      }
+    }
+    if (margenSoportado) {
+      const margen = Number(margenSugerido);
+      const { error: errorMargen } = await supabase
+        .from('negocios')
+        .update({ margen_sugerido_pct: Number.isFinite(margen) && margen > 0 ? margen : null })
+        .eq('id', negocioId);
+      if (errorMargen) {
+        setGuardando(false);
+        setError(t('No pudimos guardar:') + ' ' + errorMargen.message);
         return;
       }
     }
@@ -157,6 +178,25 @@ export default function Financiacion() {
             {t('Ejemplo: un equipo de')} <strong>100.000</strong> {t('con 3 cuotas al')} <strong>10%</strong> →{' '}
             <strong>110.000</strong> {t('en total, o sea 3 de')} <strong>36.667</strong> {t('cada una.')}
           </div>
+
+          {margenSoportado && (
+            <div className="rounded-xl border border-border dark:border-dark-border bg-white dark:bg-dark-surface shadow-card px-4 py-3 flex flex-col gap-1.5">
+              <label className="text-sm font-medium">{t('Margen sugerido al cargar stock')}</label>
+              <div className="flex items-center gap-2">
+                <input
+                  value={margenSugerido}
+                  onChange={(e) => setMargenSugerido(e.target.value.replace(',', '.').replace(/[^\d.]/g, ''))}
+                  inputMode="decimal"
+                  placeholder={t('Sin sugerir')}
+                  className="w-28 bg-canvas dark:bg-dark-bg border border-border dark:border-dark-border rounded-lg px-3 py-2 text-sm"
+                />
+                <span className="text-sm text-muted dark:text-dark-text-secondary">{t('% sobre el costo')}</span>
+              </div>
+              <p className="text-xs text-muted dark:text-dark-text-secondary">
+                {t('Al cargar un equipo en Stock con su costo, si todavía no escribiste un precio, te ofrecemos uno sugerido con este margen (ej.: costo 400 + 20% = precio 480). Dejalo vacío para no sugerir nada.')}
+              </p>
+            </div>
+          )}
 
           {moraSoportada && (
             <div className="rounded-xl border border-border dark:border-dark-border bg-white dark:bg-dark-surface shadow-card px-4 py-3 flex flex-col gap-1.5">
