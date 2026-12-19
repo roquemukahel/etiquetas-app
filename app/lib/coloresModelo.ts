@@ -1299,10 +1299,20 @@ export function modeloTieneColoresConImagen(modelo: string | null | undefined): 
 
 // Para catálogos/carteles donde conviene mostrar SIEMPRE una foto aunque el
 // equipo no tenga color cargado o no matchee ninguno: cualquier color del
-// mismo modelo sirve como representación visual (no es la unidad exacta).
+// mismo modelo sirve como representación visual (no es la unidad exacta). Si
+// el modelo exacto no está en el mapa (ej. "iPhone Se" cargado sin el año,
+// cuando el mapa solo tiene "iPhone SE (2020)"/"(2022)"), prueba con
+// cualquier variante registrada cuya clave empiece igual — sigue siendo una
+// foto real de ese modelo, aunque no se sepa la generación exacta.
 export function imagenCualquieraDeModelo(modelo: string | null | undefined): string | null {
   const cols = coloresDeModelo(modelo);
-  return cols?.[0]?.imagen ?? null;
+  if (cols?.[0]) return cols[0].imagen;
+  const clave = claveModelo(modelo);
+  if (!clave) return null;
+  const claveVariante = Object.keys(MODELOS_CON_COLOR).find((k) => k.startsWith(clave));
+  if (!claveVariante) return null;
+  const m = MODELOS_CON_COLOR[claveVariante];
+  return m.colores[0] ? `/modelos/${m.carpeta}/${m.colores[0].archivo}.webp` : null;
 }
 
 // La imagen del equipo según su modelo + color (para el listado de stock).
