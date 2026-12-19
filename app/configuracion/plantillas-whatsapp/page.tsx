@@ -46,7 +46,7 @@ export default function PlantillasWhatsApp() {
       <main className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center">
         <p className="text-sm text-muted dark:text-dark-text-secondary">{t('No pudimos cargar la configuración.')}</p>
         <p className="text-xs text-bad bg-bad/10 rounded-lg px-3 py-2 max-w-sm break-words">
-          {errorCarga.includes('relation') || errorCarga.includes('does not exist')
+          {errorCarga.includes('relation') || errorCarga.includes('does not exist') || errorCarga.includes('Could not find the table')
             ? t('Parece que falta correr la migración SQL de Plantillas de WhatsApp (plantillas_whatsapp_supabase.sql).')
             : errorCarga}
         </p>
