@@ -1600,6 +1600,51 @@ export const PT: Record<string, string> = {
   'Comprobante de cuenta corriente': 'Comprovante de conta corrente',
   'Se ofrece enviar al registrar un pago o un movimiento en la cuenta corriente de un cliente.': 'Sugerido ao registrar um pagamento ou movimento na conta corrente de um cliente.',
 
+  // Marketing — cartel de promoción, checklist de mantenimiento
+  Marketing: 'Marketing',
+  'Cartel de promoción y checklist de mantenimiento, con tu marca, para imprimir': 'Cartaz de promoção e checklist de manutenção, com sua marca, prontos para imprimir',
+  'Piezas con tu marca, listas para imprimir o compartir con tus clientes.': 'Peças com sua marca, prontas para imprimir ou compartilhar com seus clientes.',
+  'Cartel de promoción': 'Cartaz de promoção',
+  'Armá un cartel con tu oferta del momento, con tu logo, para imprimir o mostrar en pantalla.': 'Monte um cartaz com sua oferta atual, com sua logo, para imprimir ou mostrar numa tela.',
+  'Checklist de mantenimiento de celular': 'Checklist de manutenção do celular',
+  'Una hoja con consejos para entregarle al cliente cuando retira su equipo.': 'Uma folha com dicas para entregar ao cliente quando ele retira o aparelho.',
+  'Título (ej. "20% OFF")': 'Título (ex. "20% OFF")',
+  'Detalle de la promoción': 'Detalhe da promoção',
+  'Válido hasta (opcional)': 'Válido até (opcional)',
+  'ej. 31/12': 'ex. 31/12',
+  'Válido hasta': 'Válido até',
+  'Checklist de mantenimiento': 'Checklist de manutenção',
+  '10 consejos para cuidar tu celular': '10 dicas para cuidar do seu celular',
+  'Usá siempre un cargador y cable originales o certificados — uno trucho puede dañar la batería.':
+    'Use sempre um carregador e cabo originais ou certificados — um falsificado pode danificar a bateria.',
+  'Evitá dejar el celular cargando toda la noche todos los días: acorta la vida útil de la batería.':
+    'Evite deixar o celular carregando a noite toda todos os dias: isso encurta a vida útil da bateria.',
+  'No lo uses mientras carga si lo notás caliente.': 'Não use enquanto carrega se perceber que está quente.',
+  'Protegelo con funda y vidrio templado: la mayoría de las roturas de pantalla son evitables.':
+    'Proteja com capa e película de vidro: a maioria das quebras de tela é evitável.',
+  'No lo expongas a humedad ni lo uses con las manos mojadas, aunque sea "resistente al agua".':
+    'Não exponha à umidade nem use com as mãos molhadas, mesmo que seja "resistente à água".',
+  'Limpiá el conector de carga con aire cada tanto: la pelusa ahí adentro es la causa más común de que "no cargue".':
+    'Limpe o conector de carga com ar de vez em quando: a poeira ali dentro é a causa mais comum de "não carregar".',
+  'Reinicialo una vez por semana: libera memoria y evita que se ponga lento.': 'Reinicie uma vez por semana: libera memória e evita que fique lento.',
+  'Hacé backup de tus fotos y contactos en la nube — así nunca perdés nada si se rompe o se pierde.':
+    'Faça backup das suas fotos e contatos na nuvem — assim você nunca perde nada se quebrar ou se perder.',
+  'No lo dejes al sol ni en el auto cerrado: el calor extremo daña la batería.': 'Não deixe no sol nem no carro fechado: o calor extremo danifica a bateria.',
+  'Actualizá el sistema operativo cuando te lo ofrezca: trae parches de seguridad y de batería.':
+    'Atualize o sistema operacional quando for oferecido: traz correções de segurança e de bateria.',
+  'Ante cualquier duda, consultanos.': 'Qualquer dúvida, é só nos chamar.',
+  'No encontramos esa orden de Servicio Técnico.': 'Não encontramos essa ordem de Serviço Técnico.',
+  'Esta orden todavía no tiene garantía ni fecha de entrega cargadas.': 'Essa ordem ainda não tem garantia nem data de entrega cadastradas.',
+  'Comprobante de garantía': 'Comprovante de garantia',
+  'Trabajo realizado:': 'Trabalho realizado:',
+  'Fecha de entrega:': 'Data de entrega:',
+  'Esta reparación tiene garantía de': 'Este reparo tem garantia de',
+  'Válida hasta el': 'Válida até',
+  'Excepciones de esta garantía:': 'Exceções desta garantia:',
+  'La garantía cubre exclusivamente el trabajo detallado arriba. No cubre golpes, humedad ni fallas no relacionadas con esta reparación.':
+    'A garantia cobre exclusivamente o trabalho detalhado acima. Não cobre quedas, umidade nem falhas não relacionadas a este reparo.',
+  'Imprimir comprobante de garantía': 'Imprimir comprovante de garantia',
+
   // Financiación — carnet de cuotas imprimible
   'Imprimir carnet': 'Imprimir carnê',
   'Carnet de cuotas': 'Carnê de parcelas',

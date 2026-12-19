@@ -2065,6 +2065,11 @@ export default function FichaReparacion() {
                         {fmt(r.fecha_entrega)}
                       </p>
                     )}
+                    {r.garantia_dias != null && r.fecha_entrega && (
+                      <Link href={`/servicio-tecnico/${r.id}/garantia`} className="inline-block text-sm text-accent dark:text-dark-accent underline">
+                        🖨️ {t('Imprimir comprobante de garantía')}
+                      </Link>
+                    )}
                   </div>
                 )}
               </Seccion>

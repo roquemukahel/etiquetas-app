@@ -1599,6 +1599,51 @@ export const EN: Record<string, string> = {
   'Comprobante de cuenta corriente': 'Running account receipt',
   'Se ofrece enviar al registrar un pago o un movimiento en la cuenta corriente de un cliente.': "Offered when recording a payment or a movement on a customer's running account.",
 
+  // Marketing — cartel de promoción, checklist de mantenimiento
+  Marketing: 'Marketing',
+  'Cartel de promoción y checklist de mantenimiento, con tu marca, para imprimir': 'Promo poster and maintenance checklist, with your brand, ready to print',
+  'Piezas con tu marca, listas para imprimir o compartir con tus clientes.': 'Pieces with your brand, ready to print or share with your customers.',
+  'Cartel de promoción': 'Promo poster',
+  'Armá un cartel con tu oferta del momento, con tu logo, para imprimir o mostrar en pantalla.': 'Build a poster with your current offer, with your logo, to print or show on a screen.',
+  'Checklist de mantenimiento de celular': 'Phone maintenance checklist',
+  'Una hoja con consejos para entregarle al cliente cuando retira su equipo.': 'A sheet of tips to hand the customer when they pick up their device.',
+  'Título (ej. "20% OFF")': 'Title (e.g. "20% OFF")',
+  'Detalle de la promoción': 'Promo details',
+  'Válido hasta (opcional)': 'Valid until (optional)',
+  'ej. 31/12': 'e.g. 12/31',
+  'Válido hasta': 'Valid until',
+  'Checklist de mantenimiento': 'Maintenance checklist',
+  '10 consejos para cuidar tu celular': '10 tips to take care of your phone',
+  'Usá siempre un cargador y cable originales o certificados — uno trucho puede dañar la batería.':
+    'Always use an original or certified charger and cable — a cheap knockoff can damage the battery.',
+  'Evitá dejar el celular cargando toda la noche todos los días: acorta la vida útil de la batería.':
+    "Avoid leaving the phone charging overnight every day: it shortens the battery's lifespan.",
+  'No lo uses mientras carga si lo notás caliente.': "Don't use it while charging if it feels hot.",
+  'Protegelo con funda y vidrio templado: la mayoría de las roturas de pantalla son evitables.':
+    'Protect it with a case and tempered glass: most screen breaks are avoidable.',
+  'No lo expongas a humedad ni lo uses con las manos mojadas, aunque sea "resistente al agua".':
+    'Don\'t expose it to moisture or use it with wet hands, even if it\'s "water resistant".',
+  'Limpiá el conector de carga con aire cada tanto: la pelusa ahí adentro es la causa más común de que "no cargue".':
+    'Clean the charging port with air every now and then: lint inside is the most common reason it "won\'t charge".',
+  'Reinicialo una vez por semana: libera memoria y evita que se ponga lento.': 'Restart it once a week: it frees up memory and keeps it from slowing down.',
+  'Hacé backup de tus fotos y contactos en la nube — así nunca perdés nada si se rompe o se pierde.':
+    "Back up your photos and contacts to the cloud — that way you never lose anything if it breaks or gets lost.",
+  'No lo dejes al sol ni en el auto cerrado: el calor extremo daña la batería.': "Don't leave it in the sun or in a closed car: extreme heat damages the battery.",
+  'Actualizá el sistema operativo cuando te lo ofrezca: trae parches de seguridad y de batería.':
+    'Update the operating system when it offers to: it brings security and battery patches.',
+  'Ante cualquier duda, consultanos.': "If you have any questions, just ask us.",
+  'No encontramos esa orden de Servicio Técnico.': "We couldn't find that Service order.",
+  'Esta orden todavía no tiene garantía ni fecha de entrega cargadas.': "This order doesn't have a warranty or a delivery date loaded yet.",
+  'Comprobante de garantía': 'Warranty receipt',
+  'Trabajo realizado:': 'Work done:',
+  'Fecha de entrega:': 'Delivery date:',
+  'Esta reparación tiene garantía de': 'This repair has a warranty of',
+  'Válida hasta el': 'Valid until',
+  'Excepciones de esta garantía:': 'Exceptions to this warranty:',
+  'La garantía cubre exclusivamente el trabajo detallado arriba. No cubre golpes, humedad ni fallas no relacionadas con esta reparación.':
+    'The warranty covers exclusively the work detailed above. It does not cover drops, moisture, or issues unrelated to this repair.',
+  'Imprimir comprobante de garantía': 'Print warranty receipt',
+
   // Financiación — carnet de cuotas imprimible
   'Imprimir carnet': 'Print booklet',
   'Carnet de cuotas': 'Installment booklet',

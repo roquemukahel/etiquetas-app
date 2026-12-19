@@ -27,6 +27,7 @@ const SECCIONES: Seccion[] = [
   { href: '/configuracion/repuestos-opciones', titulo: 'Calidades y categorías de repuestos', desc: 'Los nombres que usás con tus proveedores en los repuestos de Servicio Técnico', permiso: 'agregar_stock' },
   { href: '/configuracion/stock-publico', titulo: 'Stock público', desc: 'Enlace para que cualquiera vea tu stock disponible', permiso: 'agregar_stock' },
   { href: '/configuracion/plantillas-whatsapp', titulo: 'Plantillas de WhatsApp', desc: 'Personalizá el texto de los mensajes automáticos para tus clientes', permiso: 'gestionar_usuarios' },
+  { href: '/marketing', titulo: 'Marketing', desc: 'Cartel de promoción y checklist de mantenimiento, con tu marca, para imprimir' },
   { href: '/configuracion/egresos-categorias', titulo: 'Categorías de egresos', desc: 'Alquiler, sueldos, impuestos y las que crees', permiso: 'gestionar_egresos' },
   { href: '/configuracion/egresos-areas', titulo: 'Áreas de egresos', desc: 'Local, taller, o el lugar físico que quieras distinguir dentro de una sucursal', permiso: 'gestionar_egresos' },
   { href: '/configuracion/suscripcion', titulo: 'Suscripción', desc: 'Estado del pago y plan de Qovento' },
