@@ -36,14 +36,21 @@ as $$
         select
           d.modelo, d.capacidad_gb, d.color, d.estado, d.salud_bateria, d.precio,
           count(*) as cantidad,
-          (
-            select df.miniatura_url
-            from dispositivo_fotos df
-            where df.dispositivo_id = min(d.id)
-            order by df.orden
-            limit 1
-          ) as foto_url
+          -- min(uuid) no existe en Postgres, por eso la foto de un equipo
+          -- representante del grupo sale de un LATERAL (por fila, antes de
+          -- agrupar) y se agrega con min(text), que sí existe. Da el mismo
+          -- resultado práctico: todos los equipos del grupo son idénticos
+          -- (mismo modelo/capacidad/color/estado/batería/precio), así que
+          -- cualquiera de sus fotos sirve como representativa.
+          min(df.foto_url) as foto_url
         from dispositivos d
+        left join lateral (
+          select df2.miniatura_url as foto_url
+          from dispositivo_fotos df2
+          where df2.dispositivo_id = d.id
+          order by df2.orden
+          limit 1
+        ) df on true
         where d.negocio_id = n.id
           and d.en_stock = true
           and d.mostrar_en_stock_publico = true
