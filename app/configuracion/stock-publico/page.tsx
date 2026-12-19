@@ -7,7 +7,7 @@ import { registrarAuditoria } from '../../lib/auditoria';
 import { ICONOS } from '../../Iconos';
 import { useT } from '../../lib/idioma';
 
-type Negocio = { id: string; stock_publico_activo: boolean; token_stock_publico: string };
+type Negocio = { id: string; stock_publico_activo: boolean; token_stock_publico: string; stock_publico_mostrar_precio: boolean };
 // Enlace aparte para otra app (stock en JSON). Sus columnas vienen de stock_publico_json_supabase.sql.
 type EnlaceJson = { stock_json_activo: boolean; token_stock_json: string };
 
@@ -33,7 +33,7 @@ export default function StockPublicoConfig() {
       if (!user) return;
       const { data: perfil, error } = await supabase
         .from('perfiles')
-        .select('negocios ( id, stock_publico_activo, token_stock_publico )')
+        .select('negocios ( id, stock_publico_activo, token_stock_publico, stock_publico_mostrar_precio )')
         .eq('id', user.id)
         .single();
       // El error más común acá es "la columna no existe" — falta correr
@@ -107,6 +107,23 @@ export default function StockPublicoConfig() {
     });
   };
 
+  const toggleMostrarPrecio = async () => {
+    if (!negocio) return;
+    const nuevoValor = !negocio.stock_publico_mostrar_precio;
+    setGuardando(true);
+    const { error } = await supabase.from('negocios').update({ stock_publico_mostrar_precio: nuevoValor }).eq('id', negocio.id);
+    setGuardando(false);
+    if (error) {
+      alert(t('No pudimos guardar:') + ' ' + error.message);
+      return;
+    }
+    setNegocio((prev) => (prev ? { ...prev, stock_publico_mostrar_precio: nuevoValor } : prev));
+    await registrarAuditoria(supabase, {
+      accion: nuevoValor ? 'activó el precio en el catálogo público' : 'desactivó el precio en el catálogo público',
+      entidad: 'negocio',
+    });
+  };
+
   if (loading) {
     return (
       <main className="flex min-h-screen items-center justify-center">
@@ -146,7 +163,7 @@ export default function StockPublicoConfig() {
       </header>
 
       <p className="text-xs text-muted dark:text-dark-text-secondary -mt-2">
-        {t('Un enlace que le podés mandar a cualquier cliente para que vea, sin necesidad de cuenta, qué equipos tenés disponibles en este momento (modelo, capacidad, color y cuántos hay de cada uno — sin precios, IMEI ni costos). Se actualiza solo, en tiempo real.')}
+        {t('Un enlace que le podés mandar a cualquier cliente para que vea, sin necesidad de cuenta, qué equipos tenés disponibles en este momento, con foto y un botón para consultarte por WhatsApp. Se actualiza solo, en tiempo real. El IMEI y el costo nunca se muestran; el precio es opcional, vos decidís.')}
       </p>
 
       <div className="rounded-2xl bg-white dark:bg-dark-surface border border-border dark:border-dark-border shadow-card p-4 flex flex-col gap-3">
@@ -162,26 +179,42 @@ export default function StockPublicoConfig() {
         </label>
 
         {negocio.stock_publico_activo && (
-          <div className="flex flex-col gap-2">
-            <p className="text-xs text-muted dark:text-dark-text-secondary break-all bg-canvas dark:bg-dark-bg rounded-lg px-3 py-2 font-mono">
-              {link}
+          <>
+            <label className="flex items-center justify-between gap-3 cursor-pointer">
+              <span className="text-sm font-medium">{t('Mostrar el precio')}</span>
+              <input
+                type="checkbox"
+                checked={negocio.stock_publico_mostrar_precio}
+                disabled={guardando}
+                onChange={toggleMostrarPrecio}
+                className="h-5 w-9 accent-ink"
+              />
+            </label>
+            <p className="text-xs text-muted dark:text-dark-text-secondary -mt-2">
+              {t('Si lo activás, cada equipo del catálogo público muestra su precio de venta. Por defecto está apagado.')}
             </p>
-            <button
-              onClick={() => {
-                navigator.clipboard?.writeText(link);
-                setCopiado(true);
-                setTimeout(() => setCopiado(false), 2000);
-              }}
-              className="self-start rounded-lg border border-border dark:border-dark-border px-3 py-2 text-xs font-medium"
-            >
-              <span className="inline-flex items-center gap-1">
-                <span aria-hidden="true" className="[&_svg]:h-3.5 [&_svg]:w-3.5 inline-flex shrink-0">
-                  {ICONOS[copiado ? 'check' : 'enlace']}
+
+            <div className="flex flex-col gap-2">
+              <p className="text-xs text-muted dark:text-dark-text-secondary break-all bg-canvas dark:bg-dark-bg rounded-lg px-3 py-2 font-mono">
+                {link}
+              </p>
+              <button
+                onClick={() => {
+                  navigator.clipboard?.writeText(link);
+                  setCopiado(true);
+                  setTimeout(() => setCopiado(false), 2000);
+                }}
+                className="self-start rounded-lg border border-border dark:border-dark-border px-3 py-2 text-xs font-medium"
+              >
+                <span className="inline-flex items-center gap-1">
+                  <span aria-hidden="true" className="[&_svg]:h-3.5 [&_svg]:w-3.5 inline-flex shrink-0">
+                    {ICONOS[copiado ? 'check' : 'enlace']}
+                  </span>
+                  {copiado ? t('Link copiado') : t('Copiar link')}
                 </span>
-                {copiado ? t('Link copiado') : t('Copiar link')}
-              </span>
-            </button>
-          </div>
+              </button>
+            </div>
+          </>
         )}
       </div>
 

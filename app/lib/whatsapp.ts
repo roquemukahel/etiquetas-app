@@ -59,6 +59,12 @@ export function mensajeConsultaProveedor(nombreRepuesto: string) {
   return `Hola! Te consulto por precio y disponibilidad de: ${nombreRepuesto}`;
 }
 
+// Mensaje que arma un cliente anónimo desde el catálogo público de Stock
+// (/stock-publico/[token]) al tocar "Consultar por WhatsApp" en un equipo.
+export function mensajeConsultaStockPublico(nombreNegocio: string, modelo: string, detalle: string) {
+  return `Hola ${nombreNegocio}! Te escribo por el ${modelo}${detalle ? ` (${detalle})` : ''} que vi en su catálogo. ¿Sigue disponible?`;
+}
+
 // El link que acompaña es el portal público de cuenta corriente
 // (/cuenta/[token], ver middleware.ts) — no un comprobante de un solo
 // movimiento, porque ese movimiento no tiene su propio token público.

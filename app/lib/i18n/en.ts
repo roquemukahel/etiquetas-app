@@ -1568,8 +1568,12 @@ export const EN: Record<string, string> = {
     'It looks like the Public stock SQL migration is missing (stock_publico_supabase.sql).',
   'Por defecto se muestran todos los equipos "en stock". Para ocultar uno puntual (ej. uno reservado), entrá a su ficha en Stock y destildá "Mostrar en el stock público".':
     'By default, all devices "in stock" are shown. To hide a specific one (e.g. a reserved one), go to its record in Stock and uncheck "Show in public stock".',
-  'Un enlace que le podés mandar a cualquier cliente para que vea, sin necesidad de cuenta, qué equipos tenés disponibles en este momento (modelo, capacidad, color y cuántos hay de cada uno — sin precios, IMEI ni costos). Se actualiza solo, en tiempo real.':
-    'A link you can send any customer so they can see, without needing an account, which devices you have available right now (model, capacity, color, and how many of each — no prices, IMEI, or costs). It updates on its own, in real time.',
+  'Un enlace que le podés mandar a cualquier cliente para que vea, sin necesidad de cuenta, qué equipos tenés disponibles en este momento, con foto y un botón para consultarte por WhatsApp. Se actualiza solo, en tiempo real. El IMEI y el costo nunca se muestran; el precio es opcional, vos decidís.':
+    "A link you can send any customer so they can see, without needing an account, which devices you have available right now, with photos and a button to ask you on WhatsApp. It updates on its own, in real time. The IMEI and cost are never shown; the price is optional — it's up to you.",
+  'Mostrar el precio': 'Show the price',
+  'Si lo activás, cada equipo del catálogo público muestra su precio de venta. Por defecto está apagado.':
+    "If you turn this on, every device in the public catalog shows its sale price. It's off by default.",
+  'Consultar por WhatsApp': 'Ask on WhatsApp',
 
   // Configuración — Categorías de stock
   Activa: 'Active',

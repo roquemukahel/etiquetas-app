@@ -1569,8 +1569,12 @@ export const PT: Record<string, string> = {
     'Parece que falta rodar a migração SQL de Estoque público (stock_publico_supabase.sql).',
   'Por defecto se muestran todos los equipos "en stock". Para ocultar uno puntual (ej. uno reservado), entrá a su ficha en Stock y destildá "Mostrar en el stock público".':
     'Por padrão são mostrados todos os aparelhos "em estoque". Para ocultar um específico (ex. um reservado), entre na ficha dele em Estoque e desmarque "Mostrar no estoque público".',
-  'Un enlace que le podés mandar a cualquier cliente para que vea, sin necesidad de cuenta, qué equipos tenés disponibles en este momento (modelo, capacidad, color y cuántos hay de cada uno — sin precios, IMEI ni costos). Se actualiza solo, en tiempo real.':
-    'Um link que você pode mandar para qualquer cliente para que veja, sem precisar de conta, quais aparelhos você tem disponíveis neste momento (modelo, capacidade, cor e quantos há de cada um — sem preços, IMEI nem custos). Se atualiza sozinho, em tempo real.',
+  'Un enlace que le podés mandar a cualquier cliente para que vea, sin necesidad de cuenta, qué equipos tenés disponibles en este momento, con foto y un botón para consultarte por WhatsApp. Se actualiza solo, en tiempo real. El IMEI y el costo nunca se muestran; el precio es opcional, vos decidís.':
+    'Um link que você pode mandar para qualquer cliente para que veja, sem precisar de conta, quais aparelhos você tem disponíveis neste momento, com foto e um botão para falar com você no WhatsApp. Se atualiza sozinho, em tempo real. O IMEI e o custo nunca são mostrados; o preço é opcional, você decide.',
+  'Mostrar el precio': 'Mostrar o preço',
+  'Si lo activás, cada equipo del catálogo público muestra su precio de venta. Por defecto está apagado.':
+    'Se você ativar, cada aparelho do catálogo público mostra o preço de venda. Por padrão está desligado.',
+  'Consultar por WhatsApp': 'Falar no WhatsApp',
 
   // Configuración — Categorías de stock
   Activa: 'Ativa',
