@@ -11,13 +11,31 @@ import { useT } from '../../lib/idioma';
 
 type Negocio = { nombre: string; telefono: string | null; logo_url: string | null };
 
+// Puntos de partida para no arrancar con la hoja en blanco — el dueño los
+// toca y los adapta a su promo real. "Personalizado" no toca los campos.
+const PRESETS = [
+  { id: 'promocion', label: 'Promoción', titulo: '20% OFF', texto: 'en cambio de pantalla, todo este mes' },
+  { id: 'canje', label: 'Compramos tu usado', titulo: '¡Compramos tu celular!', texto: 'Te lo tasamos al toque y te lo pagamos en el momento' },
+  { id: 'garantia', label: 'Garantía', titulo: 'Garantía incluida', texto: 'en todas nuestras reparaciones' },
+  { id: 'personalizado', label: 'Personalizado', titulo: '', texto: '' },
+] as const;
+
 export default function CartelPromocion() {
   const supabase = crearClienteNavegador();
   const t = useT();
   const [negocio, setNegocio] = useState<Negocio | null>(null);
+  const [preset, setPreset] = useState<(typeof PRESETS)[number]['id']>('promocion');
   const [titulo, setTitulo] = useState('20% OFF');
   const [texto, setTexto] = useState('en cambio de pantalla, todo este mes');
   const [vigencia, setVigencia] = useState('');
+
+  const elegirPreset = (p: (typeof PRESETS)[number]) => {
+    setPreset(p.id);
+    if (p.id !== 'personalizado') {
+      setTitulo(p.titulo);
+      setTexto(p.texto);
+    }
+  };
 
   useEffect(() => {
     (async () => {
@@ -45,6 +63,22 @@ export default function CartelPromocion() {
           🖨️ {t('Imprimir')}
         </button>
       </header>
+
+      <div className="no-print flex flex-wrap gap-2">
+        {PRESETS.map((p) => (
+          <button
+            key={p.id}
+            onClick={() => elegirPreset(p)}
+            className={`rounded-full px-3 py-1.5 text-xs font-medium border ${
+              preset === p.id
+                ? 'bg-accent dark:bg-dark-accent text-white border-transparent'
+                : 'bg-white dark:bg-dark-surface border-border dark:border-dark-border text-ink dark:text-dark-text'
+            }`}
+          >
+            {t(p.label)}
+          </button>
+        ))}
+      </div>
 
       <div className="no-print grid sm:grid-cols-3 gap-3">
         <div>

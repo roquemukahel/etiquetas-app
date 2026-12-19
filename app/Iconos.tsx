@@ -313,4 +313,12 @@ export const ICONOS: Record<string, React.ReactNode> = {
       <path d="M4.5 18v1.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V18" />
     </IconoBase>
   ),
+  megafono: (
+    <IconoBase>
+      <path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1Z" />
+      <path d="M16 8.5a4.5 4.5 0 0 1 0 7" />
+      <path d="M19 6a8 8 0 0 1 0 12" />
+      <path d="M8 15v3.5a1.5 1.5 0 0 0 3 0V17" />
+    </IconoBase>
+  ),
 };

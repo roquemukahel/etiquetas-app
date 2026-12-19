@@ -1605,8 +1605,12 @@ export const EN: Record<string, string> = {
   'Piezas con tu marca, listas para imprimir o compartir con tus clientes.': 'Pieces with your brand, ready to print or share with your customers.',
   'Cartel de promoción': 'Promo poster',
   'Armá un cartel con tu oferta del momento, con tu logo, para imprimir o mostrar en pantalla.': 'Build a poster with your current offer, with your logo, to print or show on a screen.',
+  'Armá un cartel con tu oferta del momento — descuentos, compra de usados, garantía — con tu logo, para imprimir o mostrar en pantalla.':
+    'Build a poster for your current offer — discounts, trade-ins, warranty — with your logo, to print or show on a screen.',
   'Checklist de mantenimiento de celular': 'Phone maintenance checklist',
   'Una hoja con consejos para entregarle al cliente cuando retira su equipo.': 'A sheet of tips to hand the customer when they pick up their device.',
+  'Una hoja con consejos para entregarle al cliente cuando retira su equipo — vos elegís los consejos.':
+    'A sheet of tips to hand the customer when they pick up their device — you choose the tips.',
   'Título (ej. "20% OFF")': 'Title (e.g. "20% OFF")',
   'Detalle de la promoción': 'Promo details',
   'Válido hasta (opcional)': 'Valid until (optional)',
@@ -1614,6 +1618,35 @@ export const EN: Record<string, string> = {
   'Válido hasta': 'Valid until',
   'Checklist de mantenimiento': 'Maintenance checklist',
   '10 consejos para cuidar tu celular': '10 tips to take care of your phone',
+  'consejos para cuidar tu celular': 'tips to take care of your phone',
+  'Carteles y promociones': 'Posters and promotions',
+  'QR de tu catálogo': 'QR to your catalog',
+  'Un cartel con código QR que lleva directo a tu stock disponible, para pegar en el mostrador.':
+    'A poster with a QR code that leads straight to your available stock, to put up at the counter.',
+  'Para tus clientes': 'For your customers',
+  'El comprobante de garantía se imprime desde cada orden de Servicio Técnico entregada que tenga garantía cargada.':
+    'The warranty receipt is printed from each delivered Service order that has a warranty loaded.',
+  'Editá el texto de los mensajes automáticos que manda el sistema a tus clientes.': 'Edit the text of the automatic messages the system sends your customers.',
+  Promoción: 'Promo',
+  'Compramos tu usado': 'We buy your used phone',
+  Personalizado: 'Custom',
+  '¡Compramos tu celular!': 'We buy your phone!',
+  'Te lo tasamos al toque y te lo pagamos en el momento': "We'll quote it on the spot and pay you right away",
+  'Garantía incluida': 'Warranty included',
+  'en todas nuestras reparaciones': 'on all our repairs',
+  'QR del catálogo': 'Catalog QR',
+  'Para generar este cartel primero activá el enlace de Stock público en Configuración.': 'To generate this poster, first enable the Public stock link in Settings.',
+  'Ir a Stock público': 'Go to Public stock',
+  'Escaneá y mirá nuestro stock': 'Scan to see our stock',
+  'Modelos disponibles, actualizado al instante': 'Available models, updated instantly',
+  'Recordar cobranza': 'Send payment reminder',
+  'Todavía no podés personalizar esta lista — falta correr la migración SQL del checklist de mantenimiento. Mientras tanto se usa la lista predeterminada.':
+    "You can't customize this list yet — the checklist maintenance SQL migration still needs to run. The default list is used meanwhile.",
+  '¿Volver esta lista a los consejos predeterminados?': 'Revert this list to the default tips?',
+  'Escribí los consejos como quieras que aparezcan. Podés borrar los que no te sirvan y agregar los tuyos.':
+    "Write the tips the way you want them to appear. You can remove the ones you don't want and add your own.",
+  'Agregar consejo': 'Add tip',
+  'Restablecer a los consejos originales': 'Reset to the original tips',
   'Usá siempre un cargador y cable originales o certificados — uno trucho puede dañar la batería.':
     'Always use an original or certified charger and cable — a cheap knockoff can damage the battery.',
   'Evitá dejar el celular cargando toda la noche todos los días: acorta la vida útil de la batería.':

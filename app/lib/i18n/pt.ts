@@ -1606,8 +1606,12 @@ export const PT: Record<string, string> = {
   'Piezas con tu marca, listas para imprimir o compartir con tus clientes.': 'Peças com sua marca, prontas para imprimir ou compartilhar com seus clientes.',
   'Cartel de promoción': 'Cartaz de promoção',
   'Armá un cartel con tu oferta del momento, con tu logo, para imprimir o mostrar en pantalla.': 'Monte um cartaz com sua oferta atual, com sua logo, para imprimir ou mostrar numa tela.',
+  'Armá un cartel con tu oferta del momento — descuentos, compra de usados, garantía — con tu logo, para imprimir o mostrar en pantalla.':
+    'Monte um cartaz com sua oferta atual — descontos, compra de usados, garantia — com sua logo, para imprimir ou mostrar numa tela.',
   'Checklist de mantenimiento de celular': 'Checklist de manutenção do celular',
   'Una hoja con consejos para entregarle al cliente cuando retira su equipo.': 'Uma folha com dicas para entregar ao cliente quando ele retira o aparelho.',
+  'Una hoja con consejos para entregarle al cliente cuando retira su equipo — vos elegís los consejos.':
+    'Uma folha com dicas para entregar ao cliente quando ele retira o aparelho — você escolhe as dicas.',
   'Título (ej. "20% OFF")': 'Título (ex. "20% OFF")',
   'Detalle de la promoción': 'Detalhe da promoção',
   'Válido hasta (opcional)': 'Válido até (opcional)',
@@ -1615,6 +1619,35 @@ export const PT: Record<string, string> = {
   'Válido hasta': 'Válido até',
   'Checklist de mantenimiento': 'Checklist de manutenção',
   '10 consejos para cuidar tu celular': '10 dicas para cuidar do seu celular',
+  'consejos para cuidar tu celular': 'dicas para cuidar do seu celular',
+  'Carteles y promociones': 'Cartazes e promoções',
+  'QR de tu catálogo': 'QR do seu catálogo',
+  'Un cartel con código QR que lleva directo a tu stock disponible, para pegar en el mostrador.':
+    'Um cartaz com código QR que leva direto ao seu estoque disponível, para colar no balcão.',
+  'Para tus clientes': 'Para os seus clientes',
+  'El comprobante de garantía se imprime desde cada orden de Servicio Técnico entregada que tenga garantía cargada.':
+    'O comprovante de garantia é impresso a partir de cada ordem de Serviço Técnico entregue que tenha garantia cadastrada.',
+  'Editá el texto de los mensajes automáticos que manda el sistema a tus clientes.': 'Edite o texto das mensagens automáticas que o sistema envia aos seus clientes.',
+  Promoción: 'Promoção',
+  'Compramos tu usado': 'Compramos seu usado',
+  Personalizado: 'Personalizado',
+  '¡Compramos tu celular!': 'Compramos seu celular!',
+  'Te lo tasamos al toque y te lo pagamos en el momento': 'Avaliamos na hora e pagamos no ato',
+  'Garantía incluida': 'Garantia incluída',
+  'en todas nuestras reparaciones': 'em todos os nossos reparos',
+  'QR del catálogo': 'QR do catálogo',
+  'Para generar este cartel primero activá el enlace de Stock público en Configuración.': 'Para gerar este cartaz, primeiro ative o link de Estoque público em Configurações.',
+  'Ir a Stock público': 'Ir para Estoque público',
+  'Escaneá y mirá nuestro stock': 'Escaneie e veja nosso estoque',
+  'Modelos disponibles, actualizado al instante': 'Modelos disponíveis, atualizado na hora',
+  'Recordar cobranza': 'Enviar lembrete de cobrança',
+  'Todavía no podés personalizar esta lista — falta correr la migración SQL del checklist de mantenimiento. Mientras tanto se usa la lista predeterminada.':
+    'Você ainda não pode personalizar esta lista — falta rodar a migração SQL do checklist de manutenção. Enquanto isso, a lista padrão é usada.',
+  '¿Volver esta lista a los consejos predeterminados?': 'Voltar esta lista para as dicas padrão?',
+  'Escribí los consejos como quieras que aparezcan. Podés borrar los que no te sirvan y agregar los tuyos.':
+    'Escreva as dicas do jeito que você quer que apareçam. Você pode apagar as que não servem e adicionar as suas.',
+  'Agregar consejo': 'Adicionar dica',
+  'Restablecer a los consejos originales': 'Restaurar as dicas originais',
   'Usá siempre un cargador y cable originales o certificados — uno trucho puede dañar la batería.':
     'Use sempre um carregador e cabo originais ou certificados — um falsificado pode danificar a bateria.',
   'Evitá dejar el celular cargando toda la noche todos los días: acorta la vida útil de la batería.':

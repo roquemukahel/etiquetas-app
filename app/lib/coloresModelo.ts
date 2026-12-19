@@ -1297,6 +1297,14 @@ export function modeloTieneColoresConImagen(modelo: string | null | undefined): 
   return coloresDeModelo(modelo) !== null;
 }
 
+// Para catálogos/carteles donde conviene mostrar SIEMPRE una foto aunque el
+// equipo no tenga color cargado o no matchee ninguno: cualquier color del
+// mismo modelo sirve como representación visual (no es la unidad exacta).
+export function imagenCualquieraDeModelo(modelo: string | null | undefined): string | null {
+  const cols = coloresDeModelo(modelo);
+  return cols?.[0]?.imagen ?? null;
+}
+
 // La imagen del equipo según su modelo + color (para el listado de stock).
 // Devuelve null si el modelo no tiene fotos por color o el color no coincide.
 export function imagenColorDeModelo(modelo: string | null | undefined, color: string | null | undefined): string | null {

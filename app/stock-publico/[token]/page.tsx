@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { crearClienteNavegador } from '../../lib/supabase/client';
 import { ESLOGAN } from '../../lib/eslogan';
-import { imagenColorDeModelo } from '../../lib/coloresModelo';
+import { imagenColorDeModelo, imagenCualquieraDeModelo } from '../../lib/coloresModelo';
 import { compararModelosPorSalida } from '../../lib/catalogosMarcas';
 import { useT } from '../../lib/idioma';
 import SelectorIdiomaFlotante from '../../SelectorIdiomaFlotante';
@@ -133,7 +133,7 @@ export default function StockPublico() {
                       <div key={idx} className="flex items-center gap-3 border-t border-border first:border-t-0 pt-3 first:pt-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={v.foto_url || imagenColorDeModelo(v.modelo, v.color) || undefined}
+                          src={v.foto_url || imagenColorDeModelo(v.modelo, v.color) || imagenCualquieraDeModelo(v.modelo) || undefined}
                           alt=""
                           loading="lazy"
                           className="h-16 w-16 rounded-xl object-cover shrink-0 border border-border bg-canvas"

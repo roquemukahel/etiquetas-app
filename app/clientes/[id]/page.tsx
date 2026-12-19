@@ -8,7 +8,8 @@ import { registrarAuditoria } from '../../lib/auditoria';
 import { getActor, useActor } from '../../lib/actor';
 import { tienePermiso } from '../../lib/permisos';
 import { simboloMoneda } from '../../lib/monedas';
-import { armarLinkWhatsApp } from '../../lib/whatsapp';
+import { armarLinkWhatsApp, mensajeRecordatorioCobranza } from '../../lib/whatsapp';
+import { usePlantillasWhatsapp, textoMensaje } from '../../lib/plantillasWhatsapp';
 import { codigoLlamada } from '../../lib/paises';
 import { MEDIOS_PAGO, MEDIO_EQUIPO, calcularSaldo, estadoCuenta, ESTADO_INFO, diasDeMora, medioLabel } from '../../lib/cuentaCorriente';
 import { leerMoraSql, type MoraCliente } from '../../lib/mora';
@@ -87,6 +88,7 @@ export default function DetalleCliente() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const supabase = crearClienteNavegador();
+  const plantillas = usePlantillasWhatsapp(supabase);
   const actor = useActor();
   const t = useT();
   const idioma = useIdioma();
@@ -795,6 +797,23 @@ ${t('¿Guardar igual?')}`)) {
   };
   const linkExtracto = armarLinkWhatsApp(c.telefono, mensajeExtracto(), codigoPais);
 
+  // Recordatorio de cobranza manual desde la ficha (además del que ya existe
+  // en Cuentas por cobrar): usa la misma plantilla editable, sin depender de
+  // la próxima cuota — alcanza con el saldo actual del cliente.
+  const linkRecordatorio =
+    saldo > 0.009
+      ? armarLinkWhatsApp(
+          c.telefono,
+          textoMensaje(
+            plantillas,
+            'recordatorio_cobranza',
+            { cliente: c.nombre, monto: fmt(saldo), fecha: '' },
+            mensajeRecordatorioCobranza(c.nombre, fmt(saldo), null, t)
+          ),
+          codigoPais
+        )
+      : null;
+
   return (
     <main className="flex min-h-screen flex-col px-6 py-6 gap-4">
       <header className="flex items-center gap-3">
@@ -897,6 +916,16 @@ ${t('¿Guardar igual?')}`)) {
               >
                 📤 {t('Enviar extracto')}
               </a>
+              {linkRecordatorio && (
+                <a
+                  href={linkRecordatorio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl border border-border dark:border-dark-border px-4 py-2 text-sm font-medium"
+                >
+                  ⏰ {t('Recordar cobranza')}
+                </a>
+              )}
               {portalUrl && (
                 <button
                   onClick={() => {

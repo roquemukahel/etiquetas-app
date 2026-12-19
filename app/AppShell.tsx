@@ -65,6 +65,7 @@ const NAV: { href: string; label: string; icono: keyof typeof ICONOS; soloConSta
   { href: '/egresos', label: 'Egresos', icono: 'documento' },
   { href: '/ingresos', label: 'Ingresos', icono: 'documento' },
   { href: '/plan-ahorro', label: 'Plan de ahorro', icono: 'ahorro' },
+  { href: '/marketing', label: 'Marketing', icono: 'megafono' },
   { href: '/estadisticas', label: 'Estadísticas', icono: 'estadisticas' },
   { href: '/configuracion/sucursales', label: 'Sucursales', icono: 'local' },
   { href: '/configuracion', label: 'Configuración', icono: 'configuracion' },
