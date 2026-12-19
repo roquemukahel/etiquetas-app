@@ -1,6 +1,7 @@
 'use client';
 
 import { useT } from './lib/idioma';
+import { resumenPermisos } from './lib/resumenPermisos';
 
 // Mismo bloque de permisos para vendedores y técnicos (comparten las
 // mismas columnas — ver app/lib/actor.ts) para no duplicar este
@@ -48,6 +49,7 @@ export default function PermisosEditor({
   // cuentas limitadas (antes solo aparecía ahí), y más fuerte en las de
   // acceso alto.
   const accesoAlto = valor.esAdministrador || valor.accesoCompleto;
+  const { puede, noPuede } = resumenPermisos(valor, mostrarSensibles, mostrarEliminarDispositivos, t);
 
   return (
     <div className="flex flex-col gap-1.5 pt-1">
@@ -172,6 +174,19 @@ export default function PermisosEditor({
           </label>
         </div>
       )}
+
+      <div className="rounded-xl bg-canvas dark:bg-dark-bg border border-border dark:border-dark-border px-3 py-2.5 text-xs flex flex-col gap-1 mt-1">
+        {puede.length > 0 && (
+          <p>
+            <span className="font-medium text-good">{t('Puede')}:</span> {puede.join(', ')}.
+          </p>
+        )}
+        {noPuede.length > 0 && (
+          <p>
+            <span className="font-medium text-bad">{t('No puede')}:</span> {noPuede.join(', ')}.
+          </p>
+        )}
+      </div>
 
       {!tienePin && (
         <p className={`text-[11px] mt-1 ${accesoAlto ? 'text-bad font-medium' : 'text-warn'}`}>
