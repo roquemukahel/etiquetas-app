@@ -1575,6 +1575,30 @@ export const EN: Record<string, string> = {
     "If you turn this on, every device in the public catalog shows its sale price. It's off by default.",
   'Consultar por WhatsApp': 'Ask on WhatsApp',
 
+  // Configuración — Plantillas de WhatsApp
+  'Plantillas de WhatsApp': 'WhatsApp templates',
+  'Personalizá el texto de los mensajes automáticos para tus clientes': 'Customize the text of the automatic messages to your customers',
+  'El texto que el sistema te ofrece mandar por WhatsApp en cada momento clave. Podés reescribirlo a tu manera — lo que esté entre llaves (como {cliente}) se reemplaza solo por el dato real al enviar.':
+    "The text the system offers to send on WhatsApp at each key moment. You can rewrite it your way — whatever's between curly braces (like {cliente}) gets replaced with the real data when sending.",
+  'Parece que falta correr la migración SQL de Plantillas de WhatsApp (plantillas_whatsapp_supabase.sql).':
+    'It looks like the WhatsApp templates SQL migration is missing (plantillas_whatsapp_supabase.sql).',
+  Personalizada: 'Customized',
+  Restablecer: 'Reset',
+  '¿Volver este mensaje al texto predeterminado?': 'Reset this message to the default text?',
+  'Orden de Servicio Técnico registrada': 'Service order registered',
+  'Se ofrece enviar al abrir una orden nueva en Servicio Técnico.': 'Offered when opening a new order in Service.',
+  'Equipo listo para retirar': 'Device ready for pickup',
+  'Se ofrece enviar cuando una orden de Servicio Técnico pasa a "Listo".': 'Offered when a Service order moves to "Ready".',
+  'Presupuesto listo': 'Quote ready',
+  'Se ofrece enviar cuando se diagnostica un equipo y queda un monto por aprobar.': 'Offered when a device is diagnosed and an amount is left to approve.',
+  'Se ofrece enviar cuando una orden de Servicio Técnico queda a la espera de un repuesto.': 'Offered when a Service order is left waiting for a part.',
+  'Comprobante de pago (Plan de ahorro)': 'Payment receipt (Savings plan)',
+  'Se ofrece enviar al confirmar un pago de Plan de ahorro.': 'Offered when confirming a Savings plan payment.',
+  'Recordatorio de cobranza': 'Collection reminder',
+  'Se ofrece enviar desde Cuentas por cobrar para avisar un pago pendiente.': 'Offered from Accounts receivable to flag a pending payment.',
+  'Comprobante de cuenta corriente': 'Running account receipt',
+  'Se ofrece enviar al registrar un pago o un movimiento en la cuenta corriente de un cliente.': "Offered when recording a payment or a movement on a customer's running account.",
+
   // Configuración — Categorías de stock
   Activa: 'Active',
   'Control de stock': 'Stock control',

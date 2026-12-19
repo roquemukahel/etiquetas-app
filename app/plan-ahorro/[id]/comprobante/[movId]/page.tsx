@@ -7,6 +7,7 @@ import { crearClienteNavegador } from '../../../../lib/supabase/client';
 import { ESLOGAN } from '../../../../lib/eslogan';
 import EtiquetaSeccion from '../../../../EtiquetaSeccion';
 import { armarLinkWhatsApp, mensajeComprobantePlanAhorro } from '../../../../lib/whatsapp';
+import { usePlantillasWhatsapp, textoMensaje } from '../../../../lib/plantillasWhatsapp';
 import { medioLabel } from '../../../../lib/cuentaCorriente';
 import { codigoLlamada } from '../../../../lib/paises';
 import { useT, useIdioma } from '../../../../lib/idioma';
@@ -62,6 +63,7 @@ function Divisor() {
 export default function ComprobantePlanAhorro() {
   const { id, movId } = useParams<{ id: string; movId: string }>();
   const supabase = crearClienteNavegador();
+  const plantillas = usePlantillasWhatsapp(supabase);
   const t = useT();
   const idioma = useIdioma();
   const locale = localeDe(idioma);
@@ -142,17 +144,19 @@ export default function ComprobantePlanAhorro() {
   const clienteNombre = plan.clientes ? `${plan.clientes.nombre} ${plan.clientes.apellido || ''}`.trim() : '';
 
   const linkWhatsApp = plan.clientes?.telefono
-    ? armarLinkWhatsApp(
-        plan.clientes.telefono,
-        mensajeComprobantePlanAhorro(
-          clienteNombre || t('estimado/a'),
-          `$${formatearMonto(movimiento.monto, locale)}`,
-          plan.modelo || t('tu equipo'),
-          `${typeof window !== 'undefined' ? window.location.origin : ''}/comprobante-plan-ahorro/${movimiento.token_publico}`,
-          t
-        ),
-        codigoPais
-      )
+    ? (() => {
+        const nombreMsg = clienteNombre || t('estimado/a');
+        const montoMsg = `$${formatearMonto(movimiento.monto, locale)}`;
+        const modeloMsg = plan.modelo || t('tu equipo');
+        const linkMsg = `${typeof window !== 'undefined' ? window.location.origin : ''}/comprobante-plan-ahorro/${movimiento.token_publico}`;
+        const mensaje = textoMensaje(
+          plantillas,
+          'comprobante_plan_ahorro',
+          { cliente: nombreMsg, monto: montoMsg, modelo: modeloMsg, link: linkMsg },
+          mensajeComprobantePlanAhorro(nombreMsg, montoMsg, modeloMsg, linkMsg, t)
+        );
+        return armarLinkWhatsApp(plan.clientes!.telefono, mensaje, codigoPais);
+      })()
     : null;
 
   return (

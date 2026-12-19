@@ -1576,6 +1576,30 @@ export const PT: Record<string, string> = {
     'Se você ativar, cada aparelho do catálogo público mostra o preço de venda. Por padrão está desligado.',
   'Consultar por WhatsApp': 'Falar no WhatsApp',
 
+  // Configuración — Plantillas de WhatsApp
+  'Plantillas de WhatsApp': 'Modelos de WhatsApp',
+  'Personalizá el texto de los mensajes automáticos para tus clientes': 'Personalize o texto das mensagens automáticas para seus clientes',
+  'El texto que el sistema te ofrece mandar por WhatsApp en cada momento clave. Podés reescribirlo a tu manera — lo que esté entre llaves (como {cliente}) se reemplaza solo por el dato real al enviar.':
+    'O texto que o sistema sugere mandar no WhatsApp em cada momento-chave. Você pode reescrevê-lo do seu jeito — o que estiver entre chaves (como {cliente}) é substituído automaticamente pelo dado real ao enviar.',
+  'Parece que falta correr la migración SQL de Plantillas de WhatsApp (plantillas_whatsapp_supabase.sql).':
+    'Parece que falta rodar a migração SQL de Modelos de WhatsApp (plantillas_whatsapp_supabase.sql).',
+  Personalizada: 'Personalizado',
+  Restablecer: 'Restaurar',
+  '¿Volver este mensaje al texto predeterminado?': 'Voltar esta mensagem para o texto padrão?',
+  'Orden de Servicio Técnico registrada': 'Ordem de Serviço Técnico registrada',
+  'Se ofrece enviar al abrir una orden nueva en Servicio Técnico.': 'Sugerido ao abrir uma nova ordem em Serviço Técnico.',
+  'Equipo listo para retirar': 'Aparelho pronto para retirar',
+  'Se ofrece enviar cuando una orden de Servicio Técnico pasa a "Listo".': 'Sugerido quando uma ordem de Serviço Técnico passa para "Pronto".',
+  'Presupuesto listo': 'Orçamento pronto',
+  'Se ofrece enviar cuando se diagnostica un equipo y queda un monto por aprobar.': 'Sugerido quando um aparelho é diagnosticado e fica um valor para aprovar.',
+  'Se ofrece enviar cuando una orden de Servicio Técnico queda a la espera de un repuesto.': 'Sugerido quando uma ordem de Serviço Técnico fica esperando uma peça.',
+  'Comprobante de pago (Plan de ahorro)': 'Comprovante de pagamento (Plano de poupança)',
+  'Se ofrece enviar al confirmar un pago de Plan de ahorro.': 'Sugerido ao confirmar um pagamento do Plano de poupança.',
+  'Recordatorio de cobranza': 'Lembrete de cobrança',
+  'Se ofrece enviar desde Cuentas por cobrar para avisar un pago pendiente.': 'Sugerido em Contas a receber para avisar um pagamento pendente.',
+  'Comprobante de cuenta corriente': 'Comprovante de conta corrente',
+  'Se ofrece enviar al registrar un pago o un movimiento en la cuenta corriente de un cliente.': 'Sugerido ao registrar um pagamento ou movimento na conta corrente de um cliente.',
+
   // Configuración — Categorías de stock
   Activa: 'Ativa',
   'Control de stock': 'Controle de estoque',

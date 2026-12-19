@@ -12,6 +12,7 @@ import { QCard } from '../QCard';
 import { EvolucionBarras } from '../estadisticas/graficos';
 import { proyeccionMensual, alertasCuotas, aFechaISO, type CuotaProyeccion, type PagoAplicadoProyeccion, type AlertaCuota } from '../lib/financiacion/motor';
 import { armarLinkWhatsApp, mensajeRecordatorioCobranza } from '../lib/whatsapp';
+import { usePlantillasWhatsapp, textoMensaje } from '../lib/plantillasWhatsapp';
 import { codigoLlamada } from '../lib/paises';
 import { formatearMonto } from '../lib/numeros';
 import { useT } from '../lib/idioma';
@@ -64,6 +65,7 @@ type CuotaFila = {
 
 export default function CuentasPorCobrar() {
   const supabase = crearClienteNavegador();
+  const plantillas = usePlantillasWhatsapp(supabase);
   const actor = useActor();
   const t = useT();
   // Misma llave que Estadísticas: es información sensible de plata.
@@ -557,8 +559,18 @@ export default function CuentasPorCobrar() {
               const info = ESTADO_INFO[estado];
               const prox = proximoVencPorCliente.get(f.id);
               const fechaProx = prox ? new Date(prox.fecha + 'T00:00:00').toLocaleDateString('es-AR') : null;
+              const montoMsg = fmt(prox?.monto ?? f.saldo);
               const linkWhatsApp = f.telefono
-                ? armarLinkWhatsApp(f.telefono, mensajeRecordatorioCobranza(f.nombre, fmt(prox?.monto ?? f.saldo), fechaProx, t), codigoPais)
+                ? armarLinkWhatsApp(
+                    f.telefono,
+                    textoMensaje(
+                      plantillas,
+                      'recordatorio_cobranza',
+                      { cliente: f.nombre, monto: montoMsg, fecha: fechaProx ?? '' },
+                      mensajeRecordatorioCobranza(f.nombre, montoMsg, fechaProx, t)
+                    ),
+                    codigoPais
+                  )
                 : null;
               return (
                 <div

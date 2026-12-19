@@ -7,6 +7,7 @@ import { crearClienteNavegador } from '../../../../lib/supabase/client';
 import { ESLOGAN } from '../../../../lib/eslogan';
 import EtiquetaSeccion from '../../../../EtiquetaSeccion';
 import { armarLinkWhatsApp, mensajeComprobanteCuentaCorriente } from '../../../../lib/whatsapp';
+import { usePlantillasWhatsapp, textoMensaje } from '../../../../lib/plantillasWhatsapp';
 import { codigoLlamada } from '../../../../lib/paises';
 import { useT, useIdioma } from '../../../../lib/idioma';
 import { localeDe } from '../../../../lib/i18n/traducir';
@@ -50,6 +51,7 @@ function Divisor() {
 export default function ComprobanteCliente() {
   const { id, movId } = useParams<{ id: string; movId: string }>();
   const supabase = crearClienteNavegador();
+  const plantillas = usePlantillasWhatsapp(supabase);
   const t = useT();
   const idioma = useIdioma();
   const locale = localeDe(idioma);
@@ -163,13 +165,16 @@ export default function ComprobanteCliente() {
   const linkWhatsApp = cliente.telefono
     ? armarLinkWhatsApp(
         cliente.telefono,
-        mensajeComprobanteCuentaCorriente(
-          clienteNombre || t('estimado/a'),
-          `$${formatearMonto(movimiento.monto, locale)}`,
-          esPago,
-          urlPortal,
-          t
-        ),
+        (() => {
+          const nombreMsg = clienteNombre || t('estimado/a');
+          const montoMsg = `$${formatearMonto(movimiento.monto, locale)}`;
+          return textoMensaje(
+            plantillas,
+            'cuenta_corriente',
+            { cliente: nombreMsg, monto: montoMsg, link: urlPortal ?? '' },
+            mensajeComprobanteCuentaCorriente(nombreMsg, montoMsg, esPago, urlPortal, t)
+          );
+        })(),
         codigoPais
       )
     : null;

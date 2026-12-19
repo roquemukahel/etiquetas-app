@@ -7,6 +7,7 @@ import { asegurarModelo, normalizarNombreModelo } from '../lib/modelos';
 import { TODOS_LOS_MODELOS_CATALOGO, compararModelosPorSalida } from '../lib/catalogosMarcas';
 import { limpiarImei } from '../lib/imei';
 import { armarLinkWhatsApp, mensajeSeguimientoServicio, mensajeListoServicio } from '../lib/whatsapp';
+import { usePlantillasWhatsapp, textoMensaje } from '../lib/plantillasWhatsapp';
 import { codigoLlamada } from '../lib/paises';
 import { obtenerImagenesCarpetas } from '../lib/carpetas';
 import { registrarAuditoria } from '../lib/auditoria';
@@ -96,6 +97,7 @@ function formatearFecha(iso: string | null) {
 
 export default function ServicioTecnico() {
   const supabase = crearClienteNavegador();
+  const plantillas = usePlantillasWhatsapp(supabase);
   const actor = useActor();
   const puedeRecibir = tienePermiso(actor, 'recibir_servicio_tecnico');
   const puedeGestionar = tienePermiso(actor, 'gestionar_servicio_tecnico');
@@ -837,7 +839,14 @@ export default function ServicioTecnico() {
       if (creadas.length === 1) {
         if (creadas[0].token_seguimiento) {
           const url = `${window.location.origin}/seguimiento/${creadas[0].token_seguimiento}`;
-          const mensaje = mensajeSeguimientoServicio(nombreParaMensaje || 'estimado/a', creadas[0].modelo || 'equipo', url);
+          const nombreMsg = nombreParaMensaje || 'estimado/a';
+          const modeloMsg = creadas[0].modelo || 'equipo';
+          const mensaje = textoMensaje(
+            plantillas,
+            'seguimiento_servicio',
+            { cliente: nombreMsg, modelo: modeloMsg, link: url, codigo: '' },
+            mensajeSeguimientoServicio(nombreMsg, modeloMsg, url)
+          );
           setAvisoWhatsApp({ link: armarLinkWhatsApp(clienteTelefono, mensaje, codigoPais), nombre: nombreParaMensaje, tipo: 'agregado' });
         }
       } else {
@@ -933,7 +942,9 @@ export default function ServicioTecnico() {
     if (nuevoEstado === 'listo_para_entregar' && r.cliente_id && r.clientes?.telefono && r.token_seguimiento) {
       const url = `${window.location.origin}/seguimiento/${r.token_seguimiento}`;
       const nombre = `${r.clientes.nombre} ${r.clientes.apellido || ''}`.trim();
-      const mensaje = mensajeListoServicio(nombre || 'estimado/a', r.modelo || 'equipo', url);
+      const nombreMsg = nombre || 'estimado/a';
+      const modeloMsg = r.modelo || 'equipo';
+      const mensaje = textoMensaje(plantillas, 'listo_servicio', { cliente: nombreMsg, modelo: modeloMsg, link: url }, mensajeListoServicio(nombreMsg, modeloMsg, url));
       setAvisoWhatsApp({ link: armarLinkWhatsApp(r.clientes.telefono, mensaje, codigoPais), nombre, tipo: 'reparado' });
     }
 
@@ -1144,10 +1155,12 @@ ${reutilizado.error}`);
     setGuardando(r.id);
     const url = `${window.location.origin}/seguimiento/${r.token_seguimiento}`;
     const nombre = `${r.clientes.nombre} ${r.clientes.apellido || ''}`.trim();
+    const nombreMsg = nombre || 'estimado/a';
+    const modeloMsg = r.modelo || 'equipo';
     const mensaje =
       r.estado === 'listo_para_entregar'
-        ? mensajeListoServicio(nombre || 'estimado/a', r.modelo || 'equipo', url)
-        : mensajeSeguimientoServicio(nombre || 'estimado/a', r.modelo || 'equipo', url);
+        ? textoMensaje(plantillas, 'listo_servicio', { cliente: nombreMsg, modelo: modeloMsg, link: url }, mensajeListoServicio(nombreMsg, modeloMsg, url))
+        : textoMensaje(plantillas, 'seguimiento_servicio', { cliente: nombreMsg, modelo: modeloMsg, link: url, codigo: '' }, mensajeSeguimientoServicio(nombreMsg, modeloMsg, url));
     await supabase.from('reparaciones_eventos').insert({
       reparacion_id: r.id,
       tipo: 'mensaje_cliente',

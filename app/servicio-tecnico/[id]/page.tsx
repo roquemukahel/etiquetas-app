@@ -10,6 +10,7 @@ import { registrarAuditoria } from '../../lib/auditoria';
 import { getActor, useActor, MENSAJE_ACTOR_REQUERIDO } from '../../lib/actor';
 import { tienePermiso } from '../../lib/permisos';
 import { armarLinkWhatsApp, mensajeSeguimientoServicio, mensajeListoServicio, mensajePresupuesto, mensajeEsperandoRepuesto } from '../../lib/whatsapp';
+import { usePlantillasWhatsapp, textoMensaje } from '../../lib/plantillasWhatsapp';
 import { codigoLlamada } from '../../lib/paises';
 import {
   ESTADOS_REPARACION,
@@ -241,6 +242,7 @@ export default function FichaReparacion() {
   const router = useRouter();
   const supabase = crearClienteNavegador();
   const actor = useActor();
+  const plantillas = usePlantillasWhatsapp(supabase);
   const puedeGestionar = tienePermiso(actor, 'gestionar_servicio_tecnico');
   // Costo y margen de repuestos son información de rentabilidad — solo
   // para administradores (mismo permiso que ya se usa en Estadísticas y en
@@ -713,7 +715,8 @@ export default function FichaReparacion() {
     if (nuevoEstado === 'listo_para_entregar' && r.cliente_id && r.clientes?.telefono && r.token_seguimiento) {
       const url = `${window.location.origin}/seguimiento/${r.token_seguimiento}`;
       const nombre = nombreCliente || 'estimado/a';
-      const mensaje = mensajeListoServicio(nombre, r.modelo || 'equipo', url);
+      const modeloMsg = r.modelo || 'equipo';
+      const mensaje = textoMensaje(plantillas, 'listo_servicio', { cliente: nombre, modelo: modeloMsg, link: url }, mensajeListoServicio(nombre, modeloMsg, url));
       setAvisoWhatsApp({ link: armarLinkWhatsApp(r.clientes.telefono, mensaje, codigoPais), nombre });
     }
 
@@ -890,13 +893,24 @@ export default function FichaReparacion() {
     const nombre = nombreCliente || 'estimado/a';
     const modelo = r.modelo || 'equipo';
     let mensaje = '';
-    if (tipo === 'recibido') mensaje = mensajeSeguimientoServicio(nombre, modelo, url, r.codigo_seguimiento);
+    if (tipo === 'recibido') {
+      mensaje = textoMensaje(
+        plantillas,
+        'seguimiento_servicio',
+        { cliente: nombre, modelo, link: url, codigo: r.codigo_seguimiento ?? '' },
+        mensajeSeguimientoServicio(nombre, modelo, url, r.codigo_seguimiento)
+      );
+    }
     if (tipo === 'presupuesto') {
       const monto = `$${formatearMonto((r.presupuesto_mano_obra || 0) + (r.presupuesto_repuestos || 0))}`;
-      mensaje = mensajePresupuesto(nombre, modelo, monto, url);
+      mensaje = textoMensaje(plantillas, 'presupuesto_servicio', { cliente: nombre, modelo, monto, link: url }, mensajePresupuesto(nombre, modelo, monto, url));
     }
-    if (tipo === 'repuesto') mensaje = mensajeEsperandoRepuesto(nombre, modelo, url);
-    if (tipo === 'listo') mensaje = mensajeListoServicio(nombre, modelo, url);
+    if (tipo === 'repuesto') {
+      mensaje = textoMensaje(plantillas, 'esperando_repuesto', { cliente: nombre, modelo, link: url }, mensajeEsperandoRepuesto(nombre, modelo, url));
+    }
+    if (tipo === 'listo') {
+      mensaje = textoMensaje(plantillas, 'listo_servicio', { cliente: nombre, modelo, link: url }, mensajeListoServicio(nombre, modelo, url));
+    }
 
     await supabase.from('reparaciones_eventos').insert({ reparacion_id: r.id, tipo: 'mensaje_cliente', texto: mensaje });
     // Enviar el presupuesto por WhatsApp deja constancia de cuándo y por qué
