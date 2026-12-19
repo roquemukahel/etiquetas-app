@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { etiquetaDeMedios, lineasCierranConElTotal, lineasIniciales, mediosDeEtiqueta, restanteDeLineas } from './formaPago';
+import { completarUltimaLinea, etiquetaDeMedios, lineasCierranConElTotal, lineasIniciales, mediosDeEtiqueta, restanteDeLineas } from './formaPago';
 
 describe('mediosDeEtiqueta / etiquetaDeMedios', () => {
   it('lee un medio simple', () => {
@@ -61,5 +61,60 @@ describe('líneas de cobro', () => {
     expect(restanteDeLineas([{ medio: 'efectivo', monto: '600' }], 1000)).toBe(400);
     expect(restanteDeLineas([{ medio: 'efectivo', monto: '1200' }], 1000)).toBe(-200);
     expect(lineasCierranConElTotal([{ medio: 'efectivo', monto: '600' }], 1000)).toBe(false);
+  });
+});
+
+describe('completarUltimaLinea ("Completar con lo que falta")', () => {
+  it('le suma al último medio lo que falta para llegar al total', () => {
+    expect(
+      completarUltimaLinea(
+        [
+          { medio: 'efectivo', monto: '600' },
+          { medio: 'transferencia', monto: '100' },
+        ],
+        1000
+      )
+    ).toEqual([
+      { medio: 'efectivo', monto: '600' },
+      { medio: 'transferencia', monto: '400' },
+    ]);
+  });
+
+  it('resta del último medio si ya se pasó del total', () => {
+    expect(
+      completarUltimaLinea(
+        [
+          { medio: 'efectivo', monto: '900' },
+          { medio: 'transferencia', monto: '300' },
+        ],
+        1000
+      )
+    ).toEqual([
+      { medio: 'efectivo', monto: '900' },
+      { medio: 'transferencia', monto: '100' },
+    ]);
+  });
+
+  it('nunca deja un monto negativo', () => {
+    expect(
+      completarUltimaLinea(
+        [
+          { medio: 'efectivo', monto: '1500' },
+          { medio: 'transferencia', monto: '300' },
+        ],
+        1000
+      )
+    ).toEqual([
+      { medio: 'efectivo', monto: '1500' },
+      { medio: 'transferencia', monto: '0' },
+    ]);
+  });
+
+  it('con una sola línea, la completa con el total entero', () => {
+    expect(completarUltimaLinea([{ medio: 'efectivo', monto: '' }], 1000)).toEqual([{ medio: 'efectivo', monto: '1000' }]);
+  });
+
+  it('sin líneas no hace nada', () => {
+    expect(completarUltimaLinea([], 1000)).toEqual([]);
   });
 });

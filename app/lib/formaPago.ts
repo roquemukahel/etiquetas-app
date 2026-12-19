@@ -63,3 +63,15 @@ export function restanteDeLineas(lineas: LineaCobro[], total: number): number {
 export function lineasCierranConElTotal(lineas: LineaCobro[], total: number): boolean {
   return Math.abs(restanteDeLineas(lineas, total)) < 0.01;
 }
+
+// "Completar con lo que falta" (idea de Gestu): ajusta el monto del último
+// medio para que la suma cierre exacto con el total, en vez de que quien
+// cobra calcule a mano cuánto resta después de tocar los otros montos.
+export function completarUltimaLinea(lineas: LineaCobro[], total: number): LineaCobro[] {
+  if (lineas.length === 0) return lineas;
+  const resto = restanteDeLineas(lineas, total);
+  const ultimo = lineas.length - 1;
+  return lineas.map((l, i) =>
+    i === ultimo ? { ...l, monto: String(Math.max(0, Math.round(((Number(l.monto) || 0) + resto) * 100) / 100)) } : l
+  );
+}

@@ -25,6 +25,7 @@ import CapturarBloqueo from '../../CapturarBloqueo';
 import SelectorTipoDispositivo from '../../SelectorTipoDispositivo';
 import SelectorFormaPago from '../../SelectorFormaPago';
 import {
+  completarUltimaLinea,
   etiquetaDeMedios,
   lineasCierranConElTotal,
   lineasIniciales,
@@ -2037,6 +2038,15 @@ export default function DetalleOrden() {
                     {lineasCierranConElTotal(lineasCobro, orden.total || 0) ? ' ✓' : ''}
                   </span>
                 </div>
+              )}
+              {lineasCobro.length > 1 && !lineasCierranConElTotal(lineasCobro, orden.total || 0) && (
+                <button
+                  type="button"
+                  onClick={() => setLineasCobro((ls) => completarUltimaLinea(ls, orden.total || 0))}
+                  className="rounded-lg bg-accent dark:bg-dark-accent text-white py-2 text-sm font-medium"
+                >
+                  {t('Completar con lo que falta')}
+                </button>
               )}
             </div>
             <div>

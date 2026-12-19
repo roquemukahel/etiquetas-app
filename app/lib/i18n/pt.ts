@@ -2189,6 +2189,7 @@ export const PT: Record<string, string> = {
   'Color del equipo (opcional)': 'Cor do aparelho (opcional)',
   'Completá cantidad de cuotas y fecha de la 1ª para ver el cronograma.':
     'Complete a quantidade de parcelas e a data da 1ª para ver o cronograma.',
+  'Completar con lo que falta': 'Completar com o que falta',
   'Confirmar orden': 'Confirmar pedido',
   'Creando orden...': 'Criando pedido...',
   'Cuenta corriente': 'Conta corrente',
