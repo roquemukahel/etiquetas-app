@@ -59,6 +59,11 @@ export function mensajeConsultaProveedor(nombreRepuesto: string) {
   return `Hola! Te consulto por precio y disponibilidad de: ${nombreRepuesto}`;
 }
 
+// Lista de espera de clientes: avisarle que ya está disponible lo que esperaba.
+export function mensajeListaEspera(nombreCliente: string, queEspera: string, t: (texto: string) => string = (s) => s) {
+  return `${t('Hola')} ${nombreCliente}! ${t('Te contamos que ya tenemos disponible lo que estabas esperando:')} ${queEspera}. ${t('¡Pasá cuando quieras!')}`;
+}
+
 // Mensaje que arma un cliente anónimo desde el catálogo público de Stock
 // (/stock-publico/[token]) al tocar "Consultar por WhatsApp" en un equipo.
 export function mensajeConsultaStockPublico(nombreNegocio: string, modelo: string, detalle: string) {

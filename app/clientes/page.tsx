@@ -394,6 +394,9 @@ export default function Clientes() {
           &larr;
         </Link>
         <span className="text-lg font-medium">{t('Clientes')}</span>
+        <Link href="/clientes/espera" className="ml-auto text-xs text-accent dark:text-dark-accent underline">
+          {t('Lista de espera')}
+        </Link>
       </header>
 
       <input
