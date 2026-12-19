@@ -21,7 +21,7 @@ import {
 } from './lib/financiacion/servicio';
 import { generarCronograma, estadoVisualCuota, aFechaISO, type EstadoVisualCuota } from './lib/financiacion/motor';
 import { QCard } from './QCard';
-import { Boton } from './Boton';
+import { Boton, BotonLink } from './Boton';
 import Modal from './Modal';
 import CampoFecha from './CampoFecha';
 import { useT } from './lib/idioma';
@@ -247,6 +247,12 @@ export default function FinanciacionCliente({
                           </div>
                         );
                       })}
+                    </div>
+
+                    <div className="flex gap-2 mt-1 flex-wrap">
+                      <BotonLink href={`/financiacion/${p.id}/carnet`} variante="secundario" tamano="sm">
+                        🖨️ {t('Imprimir carnet')}
+                      </BotonLink>
                     </div>
 
                     {p.estado === 'activo' && puedeAjustar && (

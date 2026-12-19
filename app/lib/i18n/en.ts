@@ -1599,6 +1599,13 @@ export const EN: Record<string, string> = {
   'Comprobante de cuenta corriente': 'Running account receipt',
   'Se ofrece enviar al registrar un pago o un movimiento en la cuenta corriente de un cliente.': "Offered when recording a payment or a movement on a customer's running account.",
 
+  // Financiación — carnet de cuotas imprimible
+  'Imprimir carnet': 'Print booklet',
+  'Carnet de cuotas': 'Installment booklet',
+  'No encontramos ese plan de financiación.': "We couldn't find that financing plan.",
+  'Una hoja A4 con un cupón por cuota, para cortar y entregarle al cliente en papel.': 'An A4 sheet with one coupon per installment, to cut and hand the customer on paper.',
+  'Consultas:': 'Questions:',
+
   // Configuración — Categorías de stock
   Activa: 'Active',
   'Control de stock': 'Stock control',

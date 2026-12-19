@@ -1600,6 +1600,13 @@ export const PT: Record<string, string> = {
   'Comprobante de cuenta corriente': 'Comprovante de conta corrente',
   'Se ofrece enviar al registrar un pago o un movimiento en la cuenta corriente de un cliente.': 'Sugerido ao registrar um pagamento ou movimento na conta corrente de um cliente.',
 
+  // Financiación — carnet de cuotas imprimible
+  'Imprimir carnet': 'Imprimir carnê',
+  'Carnet de cuotas': 'Carnê de parcelas',
+  'No encontramos ese plan de financiación.': 'Não encontramos esse plano de financiamento.',
+  'Una hoja A4 con un cupón por cuota, para cortar y entregarle al cliente en papel.': 'Uma folha A4 com um cupom por parcela, para recortar e entregar ao cliente em papel.',
+  'Consultas:': 'Dúvidas:',
+
   // Configuración — Categorías de stock
   Activa: 'Ativa',
   'Control de stock': 'Controle de estoque',
