@@ -12,7 +12,8 @@ import { useActor, getActor, MENSAJE_ACTOR_REQUERIDO } from '../../lib/actor';
 import { tienePermiso } from '../../lib/permisos';
 import { useT } from '../../lib/idioma';
 import { simboloMoneda } from '../../lib/monedas';
-import { MEDIOS_PAGO, medioLabel } from '../../lib/cuentaCorriente';
+import { mediosPagoVisibles, medioLabel } from '../../lib/cuentaCorriente';
+import { usePaisNegocio } from '../../lib/negocioPais';
 import { sanitizarDecimal, formatearMonto } from '../../lib/numeros';
 import { liberarRepuestosDeReparaciones } from '../../lib/repuestos';
 import Avatar from '../../Avatar';
@@ -64,6 +65,8 @@ type Orden = {
   total: number | null;
   anticipo: number | null;
   impuesto_porcentaje: number | null;
+  igtf_aplicado: boolean | null;
+  igtf_monto: number | null;
   monto_canje: number | null;
   vendedor_id: string | null;
   cliente_id: string | null;
@@ -160,6 +163,8 @@ export default function DetalleOrden() {
   const puedeRecibirServicioTecnico = tienePermiso(actor, 'recibir_servicio_tecnico');
   const t = useT();
   const sucursalActual = useSucursalActual();
+  const pais = usePaisNegocio();
+  const medios = mediosPagoVisibles(pais);
 
   const [orden, setOrden] = useState<Orden | null>(null);
   const [canjes, setCanjes] = useState<Canje[]>([]);
@@ -986,8 +991,8 @@ export default function DetalleOrden() {
     if (!orden) return;
     // Se precargan los medios que ya se habían elegido como forma de pago de
     // la orden (ej. "Efectivo + Transferencia"); los montos los confirma quien cobra.
-    const medios = mediosDeEtiqueta(orden.forma_pago).filter((c) => c !== 'cuenta_corriente');
-    setLineasCobro(lineasIniciales(medios, orden.total || 0));
+    const mediosYaElegidos = mediosDeEtiqueta(orden.forma_pago).filter((c) => c !== 'cuenta_corriente');
+    setLineasCobro(lineasIniciales(mediosYaElegidos, orden.total || 0));
     setVendedorCobro(orden.vendedor_id || '');
     setPagosYaRegistrados(false);
     setError(null);
@@ -1989,7 +1994,7 @@ export default function DetalleOrden() {
                     onChange={(e) => setLineasCobro((ls) => ls.map((x, i) => (i === idx ? { ...x, medio: e.target.value } : x)))}
                     className="flex-1 bg-canvas dark:bg-dark-bg border border-border dark:border-dark-border rounded-lg px-2 py-2 text-sm"
                   >
-                    {MEDIOS_PAGO.map((m) => (
+                    {medios.map((m) => (
                       <option key={m.codigo} value={m.codigo}>
                         {m.icono} {t(m.label)}
                       </option>
@@ -2014,7 +2019,7 @@ export default function DetalleOrden() {
               <button
                 onClick={() => {
                   const usados = new Set(lineasCobro.map((l) => l.medio));
-                  const libre = MEDIOS_PAGO.map((m) => m.codigo as string).find((c) => !usados.has(c)) ?? 'efectivo';
+                  const libre = medios.map((m) => m.codigo as string).find((c) => !usados.has(c)) ?? 'efectivo';
                   const resto = restanteDeLineas(lineasCobro, orden.total || 0);
                   setLineasCobro((ls) => [...ls, { medio: libre, monto: resto > 0 ? String(resto) : '' }]);
                 }}

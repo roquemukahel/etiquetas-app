@@ -7,7 +7,8 @@ import { useActor } from '../lib/actor';
 import { tienePermiso } from '../lib/permisos';
 import { simboloMoneda } from '../lib/monedas';
 import { sanitizarDecimal, formatearMonto } from '../lib/numeros';
-import { MEDIOS_PAGO, medioLabel } from '../lib/cuentaCorriente';
+import { mediosPagoVisibles, medioLabel } from '../lib/cuentaCorriente';
+import { usePaisNegocio } from '../lib/negocioPais';
 import {
   obtenerEgresos,
   crearEgreso,
@@ -444,6 +445,8 @@ function ModalEgreso({
   const supabase = crearClienteNavegador();
   const t = useT();
   const sucursalActual = useSucursalActual();
+  const pais = usePaisNegocio();
+  const medios = mediosPagoVisibles(pais);
   const [fecha, setFecha] = useState(() => egresoAEditar?.fecha ?? aFechaLocal(new Date()));
   // Categoría y sucursal son obligatorias: arrancan vacías para que se elijan a propósito.
   const [categoriaId, setCategoriaId] = useState(egresoAEditar?.categoria_id ?? '');
@@ -653,9 +656,9 @@ function ModalEgreso({
             <label className="text-xs text-muted dark:text-dark-text-secondary block mb-1">{t('Medio de pago (opcional)')}</label>
             <select value={medioPago} onChange={(e) => setMedioPago(e.target.value)} className="w-full bg-white dark:bg-dark-surface border border-border dark:border-dark-border rounded-lg px-3 py-2 text-sm">
               <option value="">{t('Sin especificar')}</option>
-              {MEDIOS_PAGO.map((m) => (
+              {medios.map((m) => (
                 <option key={m.codigo} value={m.codigo}>
-                  {m.label}
+                  {t(m.label)}
                 </option>
               ))}
             </select>

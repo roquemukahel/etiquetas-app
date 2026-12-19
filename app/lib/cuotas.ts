@@ -53,6 +53,7 @@ export type OrdenParaCuotas = {
   anticipo: number | null;
   monto_canje: number | null;
   impuesto_porcentaje: number | null;
+  igtf_monto: number | null;
   orden_items: { cantidad: number; precio_unitario: number }[];
 };
 
@@ -62,7 +63,10 @@ export function interesGuardadoDeOrden(orden: OrdenParaCuotas | null): number | 
   if (!orden || !orden.cuotas || orden.cuotas <= 0) return null;
   const subtotalOriginal = orden.orden_items.reduce((acc, i) => acc + i.cantidad * i.precio_unitario, 0);
   if (subtotalOriginal <= 0) return null;
-  const conImpuesto = (orden.total ?? 0) + (orden.anticipo || 0) + (orden.monto_canje || 0);
+  // El IGTF (si se aplicó) se suma DESPUÉS del impuesto general, no es parte
+  // del financiado — hay que sacarlo antes de despejar el interés, si no una
+  // orden venezolana con IGTF quedaba con el interés guardado mal calculado.
+  const conImpuesto = (orden.total ?? 0) + (orden.anticipo || 0) + (orden.monto_canje || 0) - (orden.igtf_monto || 0);
   const sinImpuesto = conImpuesto / (1 + (orden.impuesto_porcentaje || 0) / 100);
   return Math.max(0, Math.round((sinImpuesto / subtotalOriginal - 1) * 10000) / 100);
 }

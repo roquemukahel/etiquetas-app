@@ -1078,6 +1078,8 @@ export const EN: Record<string, string> = {
   Comprobante: 'Receipt',
   Crédito: 'Credit',
   Débito: 'Debit',
+  'Pago Móvil': 'Pago Móvil',
+  Zelle: 'Zelle',
   'Eliminar proveedor': 'Delete supplier',
   'Estás al día': "You're up to date",
   'El nombre no puede quedar vacío': "The name can't be left empty",
@@ -2218,6 +2220,9 @@ export const EN: Record<string, string> = {
   'Fecha de la 1ª cuota': '1st installment date',
   'Financiar en cuotas propias (con vencimientos)': 'Finance in-house in installments (with due dates)',
   'Recargo por financiar (%)': 'Surcharge for financing (%)',
+  'Recargo IGTF (3%)': 'IGTF surcharge (3%)',
+  'Se sugiere solo si se cobra con Zelle — tildalo a mano si cobraste en efectivo en dólares u otra divisa.':
+    "Only suggested when paying with Zelle — check it by hand if you were paid in cash in dollars or another foreign currency.",
   'Se suma': 'Adds',
   'solo sobre el saldo financiado, no sobre el anticipo.': 'only on the financed balance, not on the down payment.',
   'Habilitando...': 'Enabling...',

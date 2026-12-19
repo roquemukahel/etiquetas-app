@@ -36,6 +36,8 @@ type Boleta = {
   total: number | null;
   anticipo: number | null;
   impuesto_porcentaje: number | null;
+  igtf_aplicado: boolean | null;
+  igtf_monto: number | null;
   monto_canje: number | null;
   nota: string | null;
   incluir_garantia: boolean;
@@ -256,6 +258,18 @@ export default function BoletaPublica() {
             <span>{t('Subtotal')}</span>
             <span>{fmt(subtotal)}</span>
           </div>
+          {boleta.impuesto_porcentaje != null && boleta.impuesto_porcentaje > 0 && (
+            <div className="flex justify-between text-muted">
+              <span>{t('Impuesto')}</span>
+              <span>{boleta.impuesto_porcentaje}%</span>
+            </div>
+          )}
+          {boleta.igtf_aplicado && boleta.igtf_monto != null && boleta.igtf_monto > 0 && (
+            <div className="flex justify-between text-muted">
+              <span>{t('Recargo IGTF (3%)')}</span>
+              <span>{fmt(boleta.igtf_monto)}</span>
+            </div>
+          )}
           {boleta.monto_canje != null && boleta.monto_canje > 0 && (
             <div className="flex justify-between text-muted">
               <span>{t('Plan canje')}</span>

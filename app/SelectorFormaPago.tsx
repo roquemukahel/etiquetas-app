@@ -1,8 +1,9 @@
 'use client';
 
-import { CUENTA_CORRIENTE, MEDIOS_PAGO } from './lib/cuentaCorriente';
+import { CUENTA_CORRIENTE, mediosPagoVisibles } from './lib/cuentaCorriente';
 import { etiquetaDeMedios, mediosDeEtiqueta } from './lib/formaPago';
 import { useT } from './lib/idioma';
+import { usePaisNegocio } from './lib/negocioPais';
 
 // Elegir cómo se paga: los mismos medios que Nueva Orden (Efectivo,
 // Transferencia, Débito, Crédito). Tocar más de uno = pago mixto, y el valor
@@ -19,6 +20,8 @@ export default function SelectorFormaPago({
   permitirCuentaCorriente?: boolean;
 }) {
   const t = useT();
+  const pais = usePaisNegocio();
+  const medios = mediosPagoVisibles(pais);
   const elegidos = mediosDeEtiqueta(value);
   // Un valor viejo ("Tarjeta") no es ni débito ni crédito: se muestra como
   // chip aparte, seleccionado, hasta que se elija uno de los nuevos.
@@ -49,7 +52,7 @@ export default function SelectorFormaPago({
             {t(valorViejo)}
           </button>
         )}
-        {MEDIOS_PAGO.map((m) => (
+        {medios.map((m) => (
           <button key={m.codigo} type="button" onClick={() => alternar(m.codigo)} className={clase(elegidos.includes(m.codigo))}>
             {m.icono} {t(m.label)}
           </button>

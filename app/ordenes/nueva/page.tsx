@@ -16,12 +16,13 @@ import { simboloMoneda } from '../../lib/monedas';
 import { getActor, useActor, MENSAJE_ACTOR_REQUERIDO } from '../../lib/actor';
 import { tienePermiso } from '../../lib/permisos';
 import {
-  MEDIOS_PAGO,
+  mediosPagoVisibles,
   CUENTA_CORRIENTE,
   medioLabel,
   calcularSaldo,
   vencimientoDesdeHoy,
 } from '../../lib/cuentaCorriente';
+import { usePaisNegocio } from '../../lib/negocioPais';
 import { planesActivos, interesDe, valorCuota, etiquetaCuotas } from '../../lib/cuotas';
 import { crearPlanFinanciacion } from '../../lib/financiacion/servicio';
 import { buscarClientesDuplicados, textoDuplicados, origenDeCliente } from '../../lib/clientesDuplicados';
@@ -361,6 +362,8 @@ export default function NuevaOrden() {
   const puedeGestionarFinanciacion = tienePermiso(actorActual, 'gestionar_financiacion');
   const t = useT();
   const sucursalActual = useSucursalActual();
+  const pais = usePaisNegocio();
+  const medios = mediosPagoVisibles(pais);
 
   const [step, setStep] = useState<'cliente' | 'carrito' | 'confirmar'>('cliente');
 
@@ -482,6 +485,11 @@ export default function NuevaOrden() {
   const [saldoClienteError, setSaldoClienteError] = useState(false);
   const [anticipo, setAnticipo] = useState('');
   const [impuesto, setImpuesto] = useState('');
+  // IGTF (Venezuela): 3% sobre ventas en moneda extranjera (USD), no sobre
+  // bolívares. null = todavía sigue la sugerencia automática (según la
+  // moneda elegida); true/false = el vendedor lo tocó a mano para esta venta
+  // y su elección manda, aunque después cambie la moneda.
+  const [igtfManual, setIgtfManual] = useState<boolean | null>(null);
   const [nota, setNota] = useState('');
   const [incluirGarantia, setIncluirGarantia] = useState(true);
 
@@ -727,13 +735,29 @@ export default function NuevaOrden() {
   const interesPlan = interesDe(interesCuotas, cuotasElegidas);
   const subtotalFinanciado = redondearMonto(subtotal * (1 + interesPlan / 100));
 
+  // El IGTF venezolano pega sobre pagos en divisas (ej. Zelle), no sobre
+  // bolívares — y acá "moneda de la venta" es la moneda en la que el negocio
+  // PRECIFICA (fija por negocio, no cambia venta a venta: no sirve para
+  // distinguir esto). La señal real es CON QUÉ se cobra: si entre los medios
+  // elegidos está Zelle, se sugiere activado; los demás medios (incluido
+  // Pago Móvil, que es en bolívares) no activan la sugerencia sola, aunque
+  // el vendedor puede prenderlo a mano si sabe que cobró en efectivo USD.
+  const seEligeZelle = pagoMixto ? lineasPago.some((l) => l.medio === 'zelle') : medioSimple === 'zelle';
+  const igtfAplicable = pais === 'VE' && seEligeZelle;
+  const igtfActivo = igtfManual ?? igtfAplicable;
+
+  const conImpuestoGeneral = useMemo(
+    () => redondearMonto(subtotalFinanciado * (1 + (Number(impuesto) || 0) / 100)),
+    [subtotalFinanciado, impuesto]
+  );
+  const igtfMonto = igtfActivo ? redondearMonto(conImpuestoGeneral * 0.03) : 0;
+
   const totalSinRecargoFinanciacion = useMemo(() => {
-    const conImpuesto = subtotalFinanciado * (1 + (Number(impuesto) || 0) / 100);
     // Sin Math.max(0, ...) a propósito: si el anticipo es mayor al precio
     // (ej. seña de una compra anterior más grande que lo que se lleva hoy),
     // el total puede quedar negativo — representa saldo a favor del cliente.
-    return redondearMonto(conImpuesto - (Number(anticipo) || 0) - montoCanjeTotal);
-  }, [subtotalFinanciado, impuesto, anticipo, montoCanjeTotal]);
+    return redondearMonto(conImpuestoGeneral + igtfMonto - (Number(anticipo) || 0) - montoCanjeTotal);
+  }, [conImpuestoGeneral, igtfMonto, anticipo, montoCanjeTotal]);
 
   // Cuánto de esta venta queda como deuda en la cuenta corriente, SIN el
   // recargo de financiación propia todavía — en modo simple es lo que resta
@@ -1174,12 +1198,12 @@ export default function NuevaOrden() {
   // tabla de pagos.
   const etiquetaCobro = (): string => {
     if (!pagoMixto) return medioLabel(medioSimple);
-    const medios = Array.from(new Set(lineasPago.filter((l) => Number(l.monto) > 0).map((l) => l.medio)));
-    if (medios.length === 0) return 'Sin especificar';
+    const mediosUsados = Array.from(new Set(lineasPago.filter((l) => Number(l.monto) > 0).map((l) => l.medio)));
+    if (mediosUsados.length === 0) return 'Sin especificar';
     // Antes se guardaba "Mixto" a secas: en la boleta no se sabía CON QUÉ pagó.
     // Ahora se guarda el desglose de medios (ej. "Efectivo + Transferencia"),
     // que es lo que muestran las boletas y los listados.
-    return medios.map((m) => medioLabel(m)).join(' + ');
+    return mediosUsados.map((m) => medioLabel(m)).join(' + ');
   };
 
   // Construye las filas de pagos (plata que entra) para esta venta.
@@ -1195,7 +1219,7 @@ export default function NuevaOrden() {
 
   const agregarLineaPago = () => {
     const usados = new Set(lineasPago.map((l) => l.medio));
-    const medioLibre = [...MEDIOS_PAGO.map((m) => m.codigo), CUENTA_CORRIENTE].find((m) => !usados.has(m)) ?? 'efectivo';
+    const medioLibre = [...medios.map((m) => m.codigo), CUENTA_CORRIENTE].find((m) => !usados.has(m)) ?? 'efectivo';
     // La nueva línea arranca con lo que falta asignar, para el caso típico.
     // Math.round() sin decimales acá redondeaba un saldo de US$0,95 a "1" —
     // en una venta chica (ej. en dólares) eso hacía parecer que el sistema no
@@ -1477,6 +1501,8 @@ ${t('¿Cargarlo igual?')}`)) {
           forma_pago: etiquetaCobro(),
           anticipo: Number(anticipo) || 0,
           impuesto_porcentaje: Number(impuesto) || 0,
+          igtf_aplicado: igtfActivo,
+          igtf_monto: igtfMonto,
           cuotas: cuotasElegidas,
           tipo_venta: tipoVenta,
           monto_canje: montoCanjeTotal,
@@ -2519,7 +2545,7 @@ ${t('¿Cargarlo igual?')}`)) {
 
         {!pagoMixto ? (
           <div className="flex flex-wrap gap-2">
-            {MEDIOS_PAGO.map((m) => (
+            {medios.map((m) => (
               <button
                 key={m.codigo}
                 onClick={() => setMedioSimple(m.codigo)}
@@ -2567,7 +2593,7 @@ ${t('¿Cargarlo igual?')}`)) {
                   onChange={(e) => actualizarLineaPago(l.tempId, 'medio', e.target.value)}
                   className="flex-1 bg-white dark:bg-dark-surface border border-border dark:border-dark-border rounded-lg px-2 py-2 text-sm"
                 >
-                  {MEDIOS_PAGO.map((m) => (
+                  {medios.map((m) => (
                     <option key={m.codigo} value={m.codigo}>
                       {t(m.label)}
                     </option>
@@ -2845,6 +2871,25 @@ ${t('¿Cargarlo igual?')}`)) {
         </div>
       </div>
 
+      {pais === 'VE' && (
+        <label className="flex items-center justify-between gap-2 rounded-xl border border-border dark:border-dark-border bg-white dark:bg-dark-surface px-4 py-3 text-sm cursor-pointer">
+          <span className="flex flex-col">
+            <span className="font-medium">{t('Recargo IGTF (3%)')}</span>
+            <span className="text-xs text-muted dark:text-dark-text-secondary">
+              {igtfMonto > 0
+                ? `${t('Se suma')} ${moneda}${formatearMonto(igtfMonto)}`
+                : t('Se sugiere solo si se cobra con Zelle — tildalo a mano si cobraste en efectivo en dólares u otra divisa.')}
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            checked={igtfActivo}
+            onChange={(e) => setIgtfManual(e.target.checked)}
+            className="h-5 w-5 shrink-0 accent-accent dark:accent-dark-accent"
+          />
+        </label>
+      )}
+
       <div>
         <label className="text-xs text-muted dark:text-dark-text-secondary block mb-1">
           {t('Nota para la boleta (opcional)')}
@@ -2997,6 +3042,13 @@ ${t('¿Cargarlo igual?')}`)) {
           </div>
         )}
       </div>
+
+      {igtfMonto > 0 && (
+        <div className="flex items-center justify-between text-xs text-muted dark:text-dark-text-secondary">
+          <span>{t('Recargo IGTF (3%)')}</span>
+          <span>{moneda}{formatearMonto(igtfMonto)}</span>
+        </div>
+      )}
 
       <div className="flex items-center justify-between text-lg font-medium border-t border-border dark:border-dark-border pt-3">
         <span>{t('Total')}</span>

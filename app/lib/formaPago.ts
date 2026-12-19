@@ -1,10 +1,15 @@
-import { CUENTA_CORRIENTE, MEDIOS_PAGO, medioLabel } from './cuentaCorriente';
+import { CUENTA_CORRIENTE, MEDIOS_PAGO, MEDIOS_PAGO_VENEZUELA, medioLabel } from './cuentaCorriente';
 
 // La forma de pago de una orden/reparación se guarda como TEXTO legible
 // ("Efectivo", "Débito", "Efectivo + Transferencia") — el detalle real de la
 // plata vive en la tabla `pagos`. Esto convierte entre ese texto y los códigos
 // de medio (MEDIOS_PAGO), igual que arma la etiqueta Nueva Orden.
 export const SEPARADOR_MEDIOS = ' + ';
+
+// Todos los medios conocidos, para PARSEAR una etiqueta ya guardada (ej. un
+// reporte viejo con "Pago Móvil") sin importar el país actual del negocio —
+// lo que varía por país es qué se puede ELEGIR, no qué se puede leer.
+const MEDIOS_PAGO_TODOS = [...MEDIOS_PAGO, ...MEDIOS_PAGO_VENEZUELA];
 
 const sinAcentos = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
@@ -15,7 +20,7 @@ function codigoDeTexto(texto: string): string | null {
   if (!t) return null;
   if (t === 'cuenta corriente') return CUENTA_CORRIENTE;
   if (t === 'tarjeta') return 'debito';
-  const medio = MEDIOS_PAGO.find((m) => sinAcentos(m.label) === t || m.codigo === t);
+  const medio = MEDIOS_PAGO_TODOS.find((m) => sinAcentos(m.label) === t || m.codigo === t);
   return medio ? medio.codigo : null;
 }
 
@@ -33,7 +38,7 @@ export function mediosDeEtiqueta(etiqueta: string | null | undefined): string[] 
 // Etiqueta legible para guardar, en el orden estándar de MEDIOS_PAGO (así
 // "Transferencia + Efectivo" y "Efectivo + Transferencia" quedan iguales).
 export function etiquetaDeMedios(codigos: string[]): string {
-  const orden = [...MEDIOS_PAGO.map((m) => m.codigo as string), CUENTA_CORRIENTE];
+  const orden = [...MEDIOS_PAGO_TODOS.map((m) => m.codigo as string), CUENTA_CORRIENTE];
   const unicos = Array.from(new Set(codigos)).sort((a, b) => orden.indexOf(a) - orden.indexOf(b));
   return unicos.map((c) => medioLabel(c)).join(SEPARADOR_MEDIOS);
 }

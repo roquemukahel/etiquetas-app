@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { crearClienteNavegador } from '../lib/supabase/client';
 import { sanitizarDecimal } from '../lib/numeros';
-import { MEDIOS_PAGO } from '../lib/cuentaCorriente';
+import { mediosPagoVisibles } from '../lib/cuentaCorriente';
+import { usePaisNegocio } from '../lib/negocioPais';
 import { NOMBRE_CAJA, type TipoCaja } from '../lib/caja/motor';
 import { crearIngreso, editarIngreso, ETIQUETA_TIPO_INGRESO, type CajaIngreso, type Ingreso, type TipoIngreso } from '../lib/ingresos';
 import type { Sucursal } from '../lib/sucursales';
@@ -46,6 +47,8 @@ export default function ModalIngreso({
   const supabase = crearClienteNavegador();
   const t = useT();
   const sucursalActual = useSucursalActual();
+  const pais = usePaisNegocio();
+  const medios = mediosPagoVisibles(pais);
   const [fecha, setFecha] = useState(() => ingresoAEditar?.fecha ?? aFechaLocal(new Date()));
   const [tipo, setTipo] = useState<TipoIngreso>(ingresoAEditar?.tipo ?? 'aporte_capital');
   const [descripcion, setDescripcion] = useState(ingresoAEditar?.descripcion ?? '');
@@ -135,7 +138,7 @@ export default function ModalIngreso({
             <div>
               <label className={etiqueta}>{t('Medio')}</label>
               <select value={medioPago} onChange={(e) => setMedioPago(e.target.value)} className={campo}>
-                {MEDIOS_PAGO.map((m) => (
+                {medios.map((m) => (
                   <option key={m.codigo} value={m.codigo}>
                     {t(m.label)}
                   </option>
@@ -148,7 +151,7 @@ export default function ModalIngreso({
           <div>
             <label className={etiqueta}>{t('Medio')}</label>
             <select value={medioPago} onChange={(e) => setMedioPago(e.target.value)} className={campo}>
-              {MEDIOS_PAGO.map((m) => (
+              {medios.map((m) => (
                 <option key={m.codigo} value={m.codigo}>
                   {t(m.label)}
                 </option>

@@ -11,7 +11,7 @@ import { simboloMoneda } from '../../lib/monedas';
 import { armarLinkWhatsApp, mensajeRecordatorioCobranza } from '../../lib/whatsapp';
 import { usePlantillasWhatsapp, textoMensaje } from '../../lib/plantillasWhatsapp';
 import { codigoLlamada } from '../../lib/paises';
-import { MEDIOS_PAGO, MEDIO_EQUIPO, calcularSaldo, estadoCuenta, ESTADO_INFO, diasDeMora, medioLabel } from '../../lib/cuentaCorriente';
+import { mediosPagoVisibles, MEDIO_EQUIPO, calcularSaldo, estadoCuenta, ESTADO_INFO, diasDeMora, medioLabel } from '../../lib/cuentaCorriente';
 import { leerMoraSql, type MoraCliente } from '../../lib/mora';
 import { registrarCobroFinanciamiento, registrarCobroConEquipo, corregirMontoPago } from '../../lib/financiacion/servicio';
 import { soportaMigracion } from '../../lib/migraciones';
@@ -107,6 +107,7 @@ export default function DetalleCliente() {
   const [monedaCodigo, setMonedaCodigo] = useState('ARS');
   const [negocioNombre, setNegocioNombre] = useState('');
   const [codigoPais, setCodigoPais] = useState('54');
+  const [paisNegocio, setPaisNegocio] = useState<string | null>(null);
   const [sucursales, setSucursales] = useState<Sucursal[]>([]);
   // Los datos de cobro y la sucursal de origen se editan solo si el negocio ya corrió esos SQL.
   const [conOrigen, setConOrigen] = useState(false);
@@ -215,6 +216,7 @@ export default function DetalleCliente() {
         if (neg?.moneda) setMonedaCodigo(neg.moneda);
         if (neg?.nombre) setNegocioNombre(neg.nombre);
         setCodigoPais(codigoLlamada(neg?.pais));
+        setPaisNegocio(neg?.pais ?? null);
       }
       setLoading(false);
     })();
@@ -1291,7 +1293,7 @@ ${t('¿Guardar igual?')}`)) {
             <div>
               <label className="text-xs text-muted dark:text-dark-text-secondary block mb-1">{t('Medio de pago')}</label>
               <div className="flex flex-wrap gap-2">
-                {[...MEDIOS_PAGO, MEDIO_EQUIPO].map((m) => (
+                {[...mediosPagoVisibles(paisNegocio), MEDIO_EQUIPO].map((m) => (
                   <button key={m.codigo} onClick={() => setPagoMedio(m.codigo)} className={`rounded-lg px-3 py-2 text-sm font-medium ${pagoMedio === m.codigo ? 'bg-accent dark:bg-dark-accent text-white' : 'border border-border dark:border-dark-border'}`}>
                     {m.icono} {t(m.label)}
                   </button>

@@ -12,7 +12,8 @@ import { generarOrdenDeReparacion, ordenYaTieneCargoCuentaCorriente } from '../l
 import { registrarCobroFinanciamiento, registrarCobroConEquipo } from '../lib/financiacion/servicio';
 import FormularioEquipoPago from '../FormularioEquipoPago';
 import { EQUIPO_PAGO_VACIO, problemaDelEquipo, type EquipoPago } from '../lib/equipoPago';
-import { MEDIOS_PAGO, MEDIO_EQUIPO, medioLabel, calcularSaldo, diasDeMora } from '../lib/cuentaCorriente';
+import { mediosPagoVisibles, MEDIO_EQUIPO, medioLabel, calcularSaldo, diasDeMora } from '../lib/cuentaCorriente';
+import { usePaisNegocio } from '../lib/negocioPais';
 import type { CuentaCorrienteServicioTecnico } from '../lib/ordenesServicio';
 import { simboloMoneda } from '../lib/monedas';
 import { resumirDia, ingresadoACajaDelDia, type PagoParaResumen } from '../lib/resumenDia';
@@ -229,6 +230,8 @@ export default function Ordenes() {
   const locale = localeDe(idioma);
   const puedeVender = tienePermiso(actor, 'vender');
   const sucursalActual = useSucursalActual();
+  const pais = usePaisNegocio();
+  const medios = mediosPagoVisibles(pais);
   const [ordenes, setOrdenes] = useState<Orden[]>([]);
   const [canjes, setCanjes] = useState<CanjeOrden[]>([]);
   // Pagos reales (no anulados) de la misma ventana de fechas que las órdenes: de ahí sale "Ingresado a caja" de cada día.
@@ -1364,7 +1367,7 @@ export default function Ordenes() {
                   className="bg-white dark:bg-dark-surface border border-border dark:border-dark-border rounded-lg px-2 py-1.5 text-xs"
                 >
                   <option value="">{t('Todas las formas de pago')}</option>
-                  {[...MEDIOS_PAGO, MEDIO_EQUIPO].map((m) => (
+                  {[...medios, MEDIO_EQUIPO].map((m) => (
                     <option key={m.codigo} value={m.codigo}>
                       {medioLabel(m.codigo, t)}
                     </option>
@@ -1790,7 +1793,7 @@ export default function Ordenes() {
             onChange={(e) => setCobroMedio(e.target.value)}
             className="w-full bg-canvas dark:bg-dark-bg border border-border dark:border-dark-border rounded-lg px-3 py-2 text-sm"
           >
-            {[...MEDIOS_PAGO, MEDIO_EQUIPO].map((m) => (
+            {[...medios, MEDIO_EQUIPO].map((m) => (
               <option key={m.codigo} value={m.codigo}>
                 {m.icono} {t(m.label)}
               </option>

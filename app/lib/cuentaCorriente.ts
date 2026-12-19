@@ -5,7 +5,7 @@
 // sobre cta_cte_movimientos. Un saldo positivo = el cliente te debe; cero
 // = al día; negativo = tiene saldo a favor (seña / pago de más).
 
-export type MedioPago = 'efectivo' | 'transferencia' | 'debito' | 'credito' | 'cheque' | 'usdt';
+export type MedioPago = 'efectivo' | 'transferencia' | 'debito' | 'credito' | 'cheque' | 'usdt' | 'pago_movil' | 'zelle';
 
 // Los medios que SÍ son plata que entra a la caja. La "cuenta corriente"
 // no está acá a propósito: no es plata que entra, es deuda que nace.
@@ -15,6 +15,24 @@ export const MEDIOS_PAGO: { codigo: MedioPago; label: string; icono: string }[] 
   { codigo: 'debito', label: 'Débito', icono: '💳' },
   { codigo: 'credito', label: 'Crédito', icono: '💳' },
 ];
+
+// Medios que solo tienen sentido para negocios de Venezuela (ver
+// app/lib/negocioPais.ts) — no se muestran para elegir en el resto de los
+// países, pero sí se pueden INTERPRETAR/mostrar en cualquier lado (por si un
+// reporte vive más tiempo que el país configurado en el negocio).
+export const MEDIOS_PAGO_VENEZUELA: { codigo: MedioPago; label: string; icono: string }[] = [
+  { codigo: 'pago_movil', label: 'Pago Móvil', icono: '📲' },
+  { codigo: 'zelle', label: 'Zelle', icono: '💵' },
+];
+
+// Lista a mostrar en el selector de medios de pago: la de siempre, + las de
+// Venezuela si el negocio es de ahí. Úsalo en vez de MEDIOS_PAGO a secas en
+// cualquier pantalla donde se elija el medio de un cobro/pago.
+export function mediosPagoVisibles(pais: string | null | undefined): typeof MEDIOS_PAGO {
+  return pais === 'VE' ? [...MEDIOS_PAGO, ...MEDIOS_PAGO_VENEZUELA] : MEDIOS_PAGO;
+}
+
+const MEDIOS_PAGO_TODOS = [...MEDIOS_PAGO, ...MEDIOS_PAGO_VENEZUELA];
 
 // Al cobrar una deuda, además de los medios de arriba el cliente puede dejar un EQUIPO como parte de pago: se guarda con
 // el medio 'canje' (el mismo que ya usa Plan de ahorro) y el equipo queda en Plan Canje. No es plata que entra al cajón.
@@ -44,14 +62,14 @@ const MEDIO_LABELS_EXTRA: Record<string, string> = {
 // Proveedores y Plan de ahorro.
 export function medioLabel(codigo: string, t: (texto: string) => string = (s) => s): string {
   if (codigo === CUENTA_CORRIENTE) return t('Cuenta corriente');
-  const label = MEDIOS_PAGO.find((m) => m.codigo === codigo)?.label ?? MEDIO_LABELS_EXTRA[codigo];
+  const label = MEDIOS_PAGO_TODOS.find((m) => m.codigo === codigo)?.label ?? MEDIO_LABELS_EXTRA[codigo];
   return label ? t(label) : codigo;
 }
 
 export function medioIcono(codigo: string): string {
   if (codigo === CUENTA_CORRIENTE) return '📒';
   if (codigo === MEDIO_EQUIPO.codigo) return MEDIO_EQUIPO.icono;
-  return MEDIOS_PAGO.find((m) => m.codigo === codigo)?.icono ?? '💰';
+  return MEDIOS_PAGO_TODOS.find((m) => m.codigo === codigo)?.icono ?? '💰';
 }
 
 // --- Saldo ---

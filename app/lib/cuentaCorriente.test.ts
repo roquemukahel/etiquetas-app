@@ -1,6 +1,28 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { diasDeMora, vencimientoDesdeHoy } from './cuentaCorriente';
+import { diasDeMora, vencimientoDesdeHoy, mediosPagoVisibles, medioLabel, medioIcono, MEDIOS_PAGO } from './cuentaCorriente';
 import { ordenYaTieneCargoCuentaCorriente } from './ordenesServicio';
+
+describe('medios de pago por país', () => {
+  it('fuera de Venezuela solo muestra los medios de siempre', () => {
+    expect(mediosPagoVisibles(null)).toEqual(MEDIOS_PAGO);
+    expect(mediosPagoVisibles('AR')).toEqual(MEDIOS_PAGO);
+    expect(mediosPagoVisibles(undefined)).toEqual(MEDIOS_PAGO);
+  });
+
+  it('en Venezuela suma Pago Móvil y Zelle', () => {
+    const codigos = mediosPagoVisibles('VE').map((m) => m.codigo);
+    expect(codigos).toEqual(['efectivo', 'transferencia', 'debito', 'credito', 'pago_movil', 'zelle']);
+  });
+
+  it('un medio de Venezuela se interpreta bien aunque el negocio ya no esté marcado como VE', () => {
+    // Si se cambió el país del negocio después de guardar el pago, el pago
+    // viejo tiene que seguir mostrando su label/ícono reales, no "undefined".
+    expect(medioLabel('pago_movil')).toBe('Pago Móvil');
+    expect(medioLabel('zelle')).toBe('Zelle');
+    expect(medioIcono('pago_movil')).toBe('📲');
+    expect(medioIcono('zelle')).toBe('💵');
+  });
+});
 
 describe('fechas de cuenta corriente (calendario local, no UTC)', () => {
   beforeEach(() => {

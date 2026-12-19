@@ -35,6 +35,8 @@ type Orden = {
   total: number | null;
   anticipo: number | null;
   impuesto_porcentaje: number | null;
+  igtf_aplicado: boolean | null;
+  igtf_monto: number | null;
   monto_canje: number | null;
   cuotas: number | null;
   estado: string;
@@ -635,6 +637,12 @@ export default function Boleta() {
             <div className="flex justify-between text-muted">
               <span>{t('Impuesto')}</span>
               <span>{orden.impuesto_porcentaje}%</span>
+            </div>
+          )}
+          {orden.igtf_aplicado && orden.igtf_monto != null && orden.igtf_monto > 0 && (
+            <div className="flex justify-between text-muted">
+              <span>{t('Recargo IGTF (3%)')}</span>
+              <span>{fmt(orden.igtf_monto)}</span>
             </div>
           )}
           {orden.monto_canje != null && orden.monto_canje > 0 && (

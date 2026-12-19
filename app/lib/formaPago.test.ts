@@ -25,6 +25,11 @@ describe('mediosDeEtiqueta / etiquetaDeMedios', () => {
     expect(mediosDeEtiqueta('Cuenta corriente')).toEqual(['cuenta_corriente']);
   });
 
+  it('reconoce los medios de Venezuela aunque el negocio ya no esté marcado como VE', () => {
+    expect(mediosDeEtiqueta('Pago Móvil + Zelle')).toEqual(['pago_movil', 'zelle']);
+    expect(etiquetaDeMedios(['zelle', 'efectivo', 'pago_movil'])).toBe('Efectivo + Pago Móvil + Zelle');
+  });
+
   it('la etiqueta no depende del orden en que se eligieron los medios', () => {
     expect(etiquetaDeMedios(['transferencia', 'efectivo'])).toBe('Efectivo + Transferencia');
     expect(etiquetaDeMedios(['credito', 'debito', 'efectivo'])).toBe('Efectivo + Débito + Crédito');
