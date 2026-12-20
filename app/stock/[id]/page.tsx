@@ -44,6 +44,8 @@ type Dispositivo = {
   agregado_por_nombre: string | null;
   created_at?: string | null;
   mostrar_en_stock_publico: boolean;
+  // Solo viene si el negocio corrió stock_publico_mayorista_supabase.sql (select('*') la trae).
+  mostrar_en_stock_publico_mayorista?: boolean;
   sucursal_id?: string | null;
   // Solo vienen si el negocio corrió standby_supabase.sql (select('*') las trae).
   en_espera?: boolean | null;
@@ -176,6 +178,11 @@ export default function DetalleDispositivo() {
         // este campo.
         ...(d.mostrar_en_stock_publico !== original.mostrar_en_stock_publico
           ? { mostrar_en_stock_publico: d.mostrar_en_stock_publico }
+          : {}),
+        // Misma condición que arriba: si no se corrió
+        // stock_publico_mayorista_supabase.sql, la columna no existe.
+        ...(d.mostrar_en_stock_publico_mayorista !== original.mostrar_en_stock_publico_mayorista
+          ? { mostrar_en_stock_publico_mayorista: d.mostrar_en_stock_publico_mayorista ?? false }
           : {}),
         // Solo se toca en_stock si esta pantalla lo cambió a propósito
         // (tocando el botón de abajo). Si no, se deja como está en la
@@ -474,6 +481,16 @@ export default function DetalleDispositivo() {
               className="h-5 w-5 accent-ink"
             />
             <span className="text-sm">{t('Mostrar en el stock público (si está activado en Configuración)')}</span>
+          </label>
+
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={d.mostrar_en_stock_publico_mayorista ?? false}
+              onChange={(e) => campo('mostrar_en_stock_publico_mayorista', e.target.checked)}
+              className="h-5 w-5 accent-ink"
+            />
+            <span className="text-sm">{t('Mostrar en la lista mayorista (si está activada en Configuración)')}</span>
           </label>
 
           {d.en_stock && d.en_espera !== undefined && puedeAgregarStock && (

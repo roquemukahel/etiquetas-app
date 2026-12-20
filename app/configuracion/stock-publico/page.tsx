@@ -7,7 +7,15 @@ import { registrarAuditoria } from '../../lib/auditoria';
 import { ICONOS } from '../../Iconos';
 import { useT } from '../../lib/idioma';
 
-type Negocio = { id: string; stock_publico_activo: boolean; token_stock_publico: string; stock_publico_mostrar_precio: boolean };
+type Negocio = {
+  id: string;
+  stock_publico_activo: boolean;
+  token_stock_publico: string;
+  stock_publico_mostrar_precio: boolean;
+  // Solo vienen si el negocio corrió stock_publico_mayorista_supabase.sql.
+  stock_publico_mayorista_activo?: boolean;
+  token_stock_publico_mayorista?: string;
+};
 // Enlace aparte para otra app (stock en JSON). Sus columnas vienen de stock_publico_json_supabase.sql.
 type EnlaceJson = { stock_json_activo: boolean; token_stock_json: string };
 
@@ -24,6 +32,9 @@ export default function StockPublicoConfig() {
   const [enlaceJson, setEnlaceJson] = useState<EnlaceJson | null>(null);
   const [guardandoJson, setGuardandoJson] = useState(false);
   const [copiadoJson, setCopiadoJson] = useState(false);
+  // null = todavía cargando; false = el negocio no corrió stock_publico_mayorista_supabase.sql.
+  const [mayoristaDisponible, setMayoristaDisponible] = useState<boolean | null>(null);
+  const [copiadoMayorista, setCopiadoMayorista] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -53,6 +64,20 @@ export default function StockPublicoConfig() {
       else {
         setEnlaceJson(datosJson);
         setJsonDisponible(true);
+      }
+      // Lista mayorista: igual que el enlace JSON, se lee aparte para que
+      // esta pantalla siga funcionando igual si todavía no se corrió
+      // stock_publico_mayorista_supabase.sql.
+      const { data: perfilMay, error: errorMay } = await supabase
+        .from('perfiles')
+        .select('negocios ( stock_publico_mayorista_activo, token_stock_publico_mayorista )')
+        .eq('id', user.id)
+        .single();
+      const datosMay = (perfilMay as any)?.negocios;
+      if (errorMay || !datosMay) setMayoristaDisponible(false);
+      else {
+        setNegocio((prev) => (prev ? { ...prev, ...datosMay } : prev));
+        setMayoristaDisponible(true);
       }
     })();
   }, []);
@@ -107,6 +132,24 @@ export default function StockPublicoConfig() {
     });
   };
 
+  const [guardandoMayorista, setGuardandoMayorista] = useState(false);
+  const toggleActivoMayorista = async () => {
+    if (!negocio) return;
+    const nuevoValor = !negocio.stock_publico_mayorista_activo;
+    setGuardandoMayorista(true);
+    const { error } = await supabase.from('negocios').update({ stock_publico_mayorista_activo: nuevoValor }).eq('id', negocio.id);
+    setGuardandoMayorista(false);
+    if (error) {
+      alert(t('No pudimos guardar:') + ' ' + error.message);
+      return;
+    }
+    setNegocio((prev) => (prev ? { ...prev, stock_publico_mayorista_activo: nuevoValor } : prev));
+    await registrarAuditoria(supabase, {
+      accion: nuevoValor ? 'activó el enlace público de stock mayorista' : 'desactivó el enlace público de stock mayorista',
+      entidad: 'negocio',
+    });
+  };
+
   const toggleMostrarPrecio = async () => {
     if (!negocio) return;
     const nuevoValor = !negocio.stock_publico_mostrar_precio;
@@ -152,6 +195,10 @@ export default function StockPublicoConfig() {
 
   const link = `${typeof window !== 'undefined' ? window.location.origin : ''}/stock-publico/${negocio.token_stock_publico}`;
   const linkJson = enlaceJson ? `${typeof window !== 'undefined' ? window.location.origin : ''}/stock-publico/${enlaceJson.token_stock_json}/json` : '';
+  const linkMayorista =
+    mayoristaDisponible && negocio.token_stock_publico_mayorista
+      ? `${typeof window !== 'undefined' ? window.location.origin : ''}/stock-publico-mayorista/${negocio.token_stock_publico_mayorista}`
+      : '';
 
   return (
     <main className="flex min-h-screen flex-col px-6 py-6 gap-4">
@@ -217,6 +264,58 @@ export default function StockPublicoConfig() {
           </>
         )}
       </div>
+
+      <Link
+        href="/configuracion/stock-publico/listas"
+        className="self-start rounded-xl border border-border dark:border-dark-border px-3 py-2 text-xs font-medium text-accent dark:text-dark-accent underline"
+      >
+        {t('Armar listas (elegir qué modelos van en cada una)')}
+      </Link>
+
+      {mayoristaDisponible === false ? (
+        <p className="text-xs text-bad bg-bad/10 rounded-lg px-3 py-2">
+          {t('Para usar la lista mayorista falta correr la migración SQL (stock_publico_mayorista_supabase.sql).')}
+        </p>
+      ) : (
+        <div className="rounded-2xl bg-white dark:bg-dark-surface border border-border dark:border-dark-border shadow-card p-4 flex flex-col gap-3">
+          <p className="text-sm font-medium">{t('Lista mayorista')}</p>
+          <p className="text-xs text-muted dark:text-dark-text-secondary -mt-2">
+            {t('Un enlace aparte para mayoristas, con los modelos que elijas en "Armar listas". Igual que el de arriba, nunca muestra más de 5 unidades disponibles aunque tengas más en stock.')}
+          </p>
+          <label className="flex items-center justify-between gap-3 cursor-pointer">
+            <span className="text-sm font-medium">{t('Enlace activo')}</span>
+            <input
+              type="checkbox"
+              checked={negocio.stock_publico_mayorista_activo ?? false}
+              disabled={guardandoMayorista}
+              onChange={toggleActivoMayorista}
+              className="h-5 w-9 accent-ink"
+            />
+          </label>
+          {negocio.stock_publico_mayorista_activo && linkMayorista && (
+            <div className="flex flex-col gap-2">
+              <p className="text-xs text-muted dark:text-dark-text-secondary break-all bg-canvas dark:bg-dark-bg rounded-lg px-3 py-2 font-mono">
+                {linkMayorista}
+              </p>
+              <button
+                onClick={() => {
+                  navigator.clipboard?.writeText(linkMayorista);
+                  setCopiadoMayorista(true);
+                  setTimeout(() => setCopiadoMayorista(false), 2000);
+                }}
+                className="self-start rounded-lg border border-border dark:border-dark-border px-3 py-2 text-xs font-medium"
+              >
+                <span className="inline-flex items-center gap-1">
+                  <span aria-hidden="true" className="[&_svg]:h-3.5 [&_svg]:w-3.5 inline-flex shrink-0">
+                    {ICONOS[copiadoMayorista ? 'check' : 'enlace']}
+                  </span>
+                  {copiadoMayorista ? t('Link copiado') : t('Copiar link')}
+                </span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="rounded-2xl bg-white dark:bg-dark-surface border border-border dark:border-dark-border shadow-card p-4 flex flex-col gap-3">
         <p className="text-sm font-medium">{t('Enlace para otra app (datos en JSON)')}</p>

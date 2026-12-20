@@ -232,6 +232,22 @@ export const PT: Record<string, string> = {
   'Celulares, accesorios y las que crees para tu negocio': 'Celulares, acessórios e as que você criar para o seu negócio',
   'Stock público': 'Estoque público',
   'Enlace para que cualquiera vea tu stock disponible': 'Link para qualquer pessoa ver seu estoque disponível',
+  'Armar listas de stock público': 'Montar listas de estoque público',
+  'Elegí qué modelos aparecen en la lista minorista y cuáles en la mayorista (podés poner el mismo en las dos). La cantidad real nunca se muestra: en ambas listas se ve como máximo 5 unidades disponibles, aunque tengas más.':
+    'Escolha quais modelos aparecem na lista varejo e quais na atacado (pode colocar o mesmo nas duas). A quantidade real nunca é mostrada: em ambas as listas aparece no máximo 5 unidades disponíveis, mesmo tendo mais.',
+  'Buscar modelo...': 'Buscar modelo...',
+  'Parece que falta correr la migración SQL (stock_publico_mayorista_supabase.sql).': 'Parece que falta rodar a migração SQL (stock_publico_mayorista_supabase.sql).',
+  'No hay equipos en stock.': 'Não há equipamentos em estoque.',
+  'Armar listas (elegir qué modelos van en cada una)': 'Montar listas (escolher quais modelos vão em cada uma)',
+  'Para usar la lista mayorista falta correr la migración SQL (stock_publico_mayorista_supabase.sql).':
+    'Para usar a lista atacado falta rodar a migração SQL (stock_publico_mayorista_supabase.sql).',
+  'Lista mayorista': 'Lista atacado',
+  'Un enlace aparte para mayoristas, con los modelos que elijas en "Armar listas". Igual que el de arriba, nunca muestra más de 5 unidades disponibles aunque tengas más en stock.':
+    'Um link separado para atacadistas, com os modelos que você escolher em "Montar listas". Igual ao de cima, nunca mostra mais de 5 unidades disponíveis mesmo tendo mais em estoque.',
+  'Mostrar en la lista mayorista (si está activada en Configuración)': 'Mostrar na lista atacado (se estiver ativada em Configurações)',
+  'Lista minorista': 'Lista varejo',
+  'Esta lista todavía no está activa. Activala en Configuración > Stock público.': 'Esta lista ainda não está ativa. Ative em Configurações > Estoque público.',
+  'Escaneá y mirá nuestra lista mayorista': 'Escaneie e veja nossa lista atacado',
   'Categorías de egresos': 'Categorias de despesas',
   'Alquiler, sueldos, impuestos y las que crees': 'Aluguel, salários, impostos e as que você criar',
   'Áreas de egresos': 'Áreas de despesas',

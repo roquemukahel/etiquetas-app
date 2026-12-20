@@ -231,6 +231,22 @@ export const EN: Record<string, string> = {
   'Celulares, accesorios y las que crees para tu negocio': 'Phones, accessories, and any you create for your business',
   'Stock público': 'Public stock',
   'Enlace para que cualquiera vea tu stock disponible': 'A link so anyone can see your available stock',
+  'Armar listas de stock público': 'Build public stock lists',
+  'Elegí qué modelos aparecen en la lista minorista y cuáles en la mayorista (podés poner el mismo en las dos). La cantidad real nunca se muestra: en ambas listas se ve como máximo 5 unidades disponibles, aunque tengas más.':
+    'Choose which models appear in the retail list and which in the wholesale one (you can put the same one in both). The real quantity is never shown: both lists show at most 5 units available, even if you have more.',
+  'Buscar modelo...': 'Search model...',
+  'Parece que falta correr la migración SQL (stock_publico_mayorista_supabase.sql).': 'Looks like the SQL migration (stock_publico_mayorista_supabase.sql) still needs to run.',
+  'No hay equipos en stock.': 'There are no devices in stock.',
+  'Armar listas (elegir qué modelos van en cada una)': 'Build lists (choose which models go in each one)',
+  'Para usar la lista mayorista falta correr la migración SQL (stock_publico_mayorista_supabase.sql).':
+    'To use the wholesale list the SQL migration (stock_publico_mayorista_supabase.sql) still needs to run.',
+  'Lista mayorista': 'Wholesale list',
+  'Un enlace aparte para mayoristas, con los modelos que elijas en "Armar listas". Igual que el de arriba, nunca muestra más de 5 unidades disponibles aunque tengas más en stock.':
+    'A separate link for wholesale buyers, with the models you pick in "Build lists". Just like the one above, it never shows more than 5 units available even if you have more in stock.',
+  'Mostrar en la lista mayorista (si está activada en Configuración)': 'Show in the wholesale list (if enabled in Settings)',
+  'Lista minorista': 'Retail list',
+  'Esta lista todavía no está activa. Activala en Configuración > Stock público.': 'This list isn\'t active yet. Turn it on in Settings > Public stock.',
+  'Escaneá y mirá nuestra lista mayorista': 'Scan to see our wholesale list',
   'Categorías de egresos': 'Expense categories',
   'Alquiler, sueldos, impuestos y las que crees': 'Rent, payroll, taxes, and any you create',
   'Áreas de egresos': 'Expense areas',
