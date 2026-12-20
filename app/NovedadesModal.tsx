@@ -10,110 +10,87 @@ import { IconoBase } from './Iconos';
 // anunciar la PRÓXIMA tanda de cambios, no reescribas este archivo: cambiá
 // la fecha en CLAVE_VISTA (ej. 'qovento:novedades-2026-10') y reemplazá
 // ITEMS de más abajo — al ser una clave nueva, todos la vuelven a ver.
-const CLAVE_VISTA = 'qovento:novedades-2026-09';
+const CLAVE_VISTA = 'qovento:novedades-2026-12-19';
 
 type Item = { titulo: string; descripcion: string; donde: string; icono: React.ReactNode };
 
 function useItems(t: (s: string) => string): Item[] {
   return [
     {
-      titulo: t('Motorola ya está en el catálogo'),
-      descripcion: t('Se suma a iPhone, Samsung y Xiaomi: al cargar stock aparecen fotos reales de cada color.'),
-      donde: t('Configuración → Datos del negocio'),
+      titulo: t('Volvés a donde estabas en Órdenes'),
+      descripcion: t('Al salir de ver una venta, la pestaña (Ventas/Servicio técnico/Financiamiento) y la posición en la lista quedan como las dejaste.'),
+      donde: t('Órdenes'),
       icono: (
         <IconoBase size={20}>
-          <rect x="7" y="2.5" width="10" height="19" rx="2.4" />
-          <circle cx="9.3" cy="18.2" r="0.9" fill="currentColor" stroke="none" />
-          <circle cx="12" cy="18.2" r="0.9" fill="currentColor" stroke="none" />
-          <circle cx="14.7" cy="18.2" r="0.9" fill="currentColor" stroke="none" />
+          <path d="M7 3h10v18l-5-4-5 4V3z" />
         </IconoBase>
       ),
     },
     {
-      titulo: t('Excel para importar y exportar'),
-      descripcion: t('Antes solo se podía en CSV. Ahora también en Excel (.xlsx), directo.'),
-      donde: t('Clientes · Stock · Productos'),
+      titulo: t('"Completar con lo que falta" al cobrar'),
+      descripcion: t('En el cobro con varios medios de pago, un botón calcula solo el resto exacto.'),
+      donde: t('Órdenes → Cobrar'),
       icono: (
         <IconoBase size={20}>
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <path d="M3 9h18M9 9v11" />
-          <path d="M13 13.5l2.2 2.2L19 12" />
+          <circle cx="12" cy="12" r="9" />
+          <path d="M8 12.5l2.5 2.5L16 9" />
         </IconoBase>
       ),
     },
     {
-      titulo: t('Imprimir etiquetas directo'),
-      descripcion: t('Ya no hace falta guardar la imagen para poder imprimirla: hay un botón "Imprimir".'),
-      donde: t('Stock → Etiqueta'),
-      icono: (
-        <IconoBase size={20}>
-          <path d="M6 9V3h12v6" />
-          <rect x="3" y="9" width="18" height="8" rx="1.6" />
-          <rect x="7" y="14.5" width="10" height="6.5" rx="1" />
-        </IconoBase>
-      ),
-    },
-    {
-      titulo: t('Elegís qué tipo de equipo entra'),
-      descripcion: t('Celular, notebook, tablet o parlante — cada uno con su propio checklist de ingreso.'),
-      donde: t('Servicio Técnico → Recibir equipo'),
-      icono: (
-        <IconoBase size={20}>
-          <rect x="2.5" y="6" width="7" height="12" rx="1.4" />
-          <rect x="13" y="3.5" width="8.5" height="9" rx="1" />
-          <path d="M14 17.5h6.5M17.3 17.5v3" />
-        </IconoBase>
-      ),
-    },
-    {
-      titulo: t('Bloqueo del equipo al recibirlo'),
-      descripcion: t('PIN, contraseña o patrón (se dibuja en una grilla). Queda guardado y sale en la boleta.'),
-      donde: t('Servicio Técnico → Recibir equipo'),
-      icono: (
-        <IconoBase size={20}>
-          <circle cx="7" cy="7" r="1" fill="currentColor" stroke="none" />
-          <circle cx="12" cy="7" r="1" fill="currentColor" stroke="none" opacity=".35" />
-          <circle cx="17" cy="7" r="1" fill="currentColor" stroke="none" opacity=".35" />
-          <circle cx="7" cy="12" r="1" fill="currentColor" stroke="none" />
-          <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" opacity=".35" />
-          <circle cx="17" cy="12" r="1" fill="currentColor" stroke="none" opacity=".35" />
-          <circle cx="7" cy="17" r="1" fill="currentColor" stroke="none" />
-          <circle cx="12" cy="17" r="1" fill="currentColor" stroke="none" />
-          <circle cx="17" cy="17" r="1" fill="currentColor" stroke="none" />
-          <path d="M7 7L7 12L7 17L12 17L17 17" />
-        </IconoBase>
-      ),
-    },
-    {
-      titulo: t('Repuestos separados por sucursal'),
-      descripcion: t('Si tenés más de un local, cargás stock de repuestos distinto para cada uno.'),
-      donde: t('Servicio Técnico → Repuestos'),
-      icono: (
-        <IconoBase size={20}>
-          <path d="M12 2.5c-3 0-5.4 2.2-5.4 5.4C6.6 12 12 21.5 12 21.5S17.4 12 17.4 7.9c0-3.2-2.4-5.4-5.4-5.4z" />
-          <circle cx="12" cy="8" r="2.1" />
-        </IconoBase>
-      ),
-    },
-    {
-      titulo: t('Botón "Imprimir boleta" en la reparación'),
-      descripcion: t('Ya no hace falta ir a buscar la orden de cobro: está al lado de "Imprimir etiqueta".'),
-      donde: t('Ficha de la reparación'),
-      icono: (
-        <IconoBase size={20}>
-          <path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" />
-          <path d="M8.5 11h7M8.5 14.3h7M8.5 17.6h4.2" />
-        </IconoBase>
-      ),
-    },
-    {
-      titulo: t('El selector Minorista/Mayorista es opcional'),
-      descripcion: t('Si no lo usás, lo apagás desde Configuración y no vuelve a aparecer al cargar una venta.'),
-      donde: t('Configuración → Comisiones'),
+      titulo: t('Permisos más claros'),
+      descripcion: t('Se ve en texto simple qué puede y qué no puede hacer cada persona, y se activan con una barrita en vez de tildes.'),
+      donde: t('Configuración → Vendedores/Técnicos'),
       icono: (
         <IconoBase size={20}>
           <rect x="3" y="8" width="18" height="8" rx="4" />
-          <circle cx="8" cy="12" r="2.3" fill="currentColor" stroke="none" />
+          <circle cx="16" cy="12" r="2.3" fill="currentColor" stroke="none" />
+        </IconoBase>
+      ),
+    },
+    {
+      titulo: t('Lista de espera de clientes'),
+      descripcion: t('Anotá a quien está esperando un modelo puntual y avisale por WhatsApp apenas lo consigas.'),
+      donde: t('Clientes → Lista de espera'),
+      icono: (
+        <IconoBase size={20}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3.5 2" />
+        </IconoBase>
+      ),
+    },
+    {
+      titulo: t('Precio sugerido al cargar stock'),
+      descripcion: t('Elegís el margen sobre el costo y la app te sugiere el precio de venta.'),
+      donde: t('Stock → Nuevo'),
+      icono: (
+        <IconoBase size={20}>
+          <path d="M3 11.5V4h7.5L21 14.5 13.5 22 3 11.5z" />
+          <circle cx="7.5" cy="8.5" r="1.3" fill="currentColor" stroke="none" />
+        </IconoBase>
+      ),
+    },
+    {
+      titulo: t('Lista mayorista aparte, con tope de 5 unidades'),
+      descripcion: t('Un enlace y QR propios para mayoristas, con los modelos que elijas. Ninguna lista pública muestra más de 5 unidades, aunque tengas más.'),
+      donde: t('Configuración → Stock público'),
+      icono: (
+        <IconoBase size={20}>
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <path d="M14 14h3v3h-3zM19 14v7M14 19h3" />
+        </IconoBase>
+      ),
+    },
+    {
+      titulo: t('Cartel de promoción con logo grande y redes'),
+      descripcion: t('Agrandá el logo a tu gusto y sumá WhatsApp/Instagram/Facebook al cartel.'),
+      donde: t('Marketing → Cartel de promoción'),
+      icono: (
+        <IconoBase size={20}>
+          <path d="M3 10v4h3l7 4V6l-7 4H3z" />
+          <path d="M14 9a4 4 0 0 1 0 6" />
         </IconoBase>
       ),
     },

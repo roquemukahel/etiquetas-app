@@ -2936,6 +2936,35 @@ export const EN: Record<string, string> = {
     "If you don't use it, turn it off in Settings and it won't show up again when loading a sale.",
   'Configuración → Comisiones': 'Settings → Commissions',
 
+  // NovedadesModal — tanda 2026-12-19.
+  'Volvés a donde estabas en Órdenes': "You're back where you left off in Orders",
+  'Al salir de ver una venta, la pestaña (Ventas/Servicio técnico/Financiamiento) y la posición en la lista quedan como las dejaste.':
+    "When you leave a sale, the tab (Sales/Repair shop/Financing) and your spot in the list stay just as you left them.",
+  '"Completar con lo que falta" al cobrar': '"Fill in the rest" when charging',
+  'En el cobro con varios medios de pago, un botón calcula solo el resto exacto.':
+    'When charging with several payment methods, a button calculates the exact remainder on its own.',
+  'Órdenes → Cobrar': 'Orders → Charge',
+  'Permisos más claros': 'Clearer permissions',
+  'Se ve en texto simple qué puede y qué no puede hacer cada persona, y se activan con una barrita en vez de tildes.':
+    'You can see in plain text what each person can and can\'t do, and permissions turn on with a switch instead of checkboxes.',
+  'Configuración → Vendedores/Técnicos': 'Settings → Salespeople/Technicians',
+  'Lista de espera de clientes': 'Customer waiting list',
+  'Anotá a quien está esperando un modelo puntual y avisale por WhatsApp apenas lo consigas.':
+    'Note down who\'s waiting for a specific model and let them know on WhatsApp as soon as you get it.',
+  'Clientes → Lista de espera': 'Clients → Waiting list',
+  'Precio sugerido al cargar stock': 'Suggested price when loading stock',
+  'Elegís el margen sobre el costo y la app te sugiere el precio de venta.':
+    'Pick a margin over cost and the app suggests a selling price.',
+  'Stock → Nuevo': 'Stock → New',
+  'Lista mayorista aparte, con tope de 5 unidades': 'A separate wholesale list, capped at 5 units',
+  'Un enlace y QR propios para mayoristas, con los modelos que elijas. Ninguna lista pública muestra más de 5 unidades, aunque tengas más.':
+    'A link and QR code just for wholesale buyers, with the models you choose. No public list ever shows more than 5 units, even if you have more.',
+  'Configuración → Stock público': 'Settings → Public stock',
+  'Cartel de promoción con logo grande y redes': 'Promo poster with a bigger logo and social links',
+  'Agrandá el logo a tu gusto y sumá WhatsApp/Instagram/Facebook al cartel.':
+    'Resize the logo to your liking and add WhatsApp/Instagram/Facebook to the poster.',
+  'Marketing → Cartel de promoción': 'Marketing → Promo poster',
+
   // Financiamiento — vista de Movimientos (día por día) y filtros.
   'Cartera': 'Client list',
   'Último pago': 'Last payment',

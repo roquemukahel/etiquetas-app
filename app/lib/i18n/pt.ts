@@ -2937,6 +2937,35 @@ export const PT: Record<string, string> = {
     'Se você não usa, desativa em Configurações e ele não aparece mais ao cadastrar uma venda.',
   'Configuración → Comisiones': 'Configurações → Comissões',
 
+  // NovedadesModal — tanda 2026-12-19.
+  'Volvés a donde estabas en Órdenes': 'Você volta para onde estava em Pedidos',
+  'Al salir de ver una venta, la pestaña (Ventas/Servicio técnico/Financiamiento) y la posición en la lista quedan como las dejaste.':
+    'Ao sair da visualização de uma venda, a aba (Vendas/Assistência técnica/Financiamento) e a posição na lista ficam como você deixou.',
+  '"Completar con lo que falta" al cobrar': '"Completar com o que falta" ao cobrar',
+  'En el cobro con varios medios de pago, un botón calcula solo el resto exacto.':
+    'No cobro com várias formas de pagamento, um botão calcula sozinho o valor restante exato.',
+  'Órdenes → Cobrar': 'Pedidos → Cobrar',
+  'Permisos más claros': 'Permissões mais claras',
+  'Se ve en texto simple qué puede y qué no puede hacer cada persona, y se activan con una barrita en vez de tildes.':
+    'Aparece em texto simples o que cada pessoa pode e não pode fazer, e as permissões se ativam com uma barrinha em vez de marcações.',
+  'Configuración → Vendedores/Técnicos': 'Configurações → Vendedores/Técnicos',
+  'Lista de espera de clientes': 'Lista de espera de clientes',
+  'Anotá a quien está esperando un modelo puntual y avisale por WhatsApp apenas lo consigas.':
+    'Anote quem está esperando um modelo específico e avise por WhatsApp assim que conseguir.',
+  'Clientes → Lista de espera': 'Clientes → Lista de espera',
+  'Precio sugerido al cargar stock': 'Preço sugerido ao cadastrar estoque',
+  'Elegís el margen sobre el costo y la app te sugiere el precio de venta.':
+    'Escolha a margem sobre o custo e o app sugere o preço de venda.',
+  'Stock → Nuevo': 'Estoque → Novo',
+  'Lista mayorista aparte, con tope de 5 unidades': 'Lista atacado separada, com teto de 5 unidades',
+  'Un enlace y QR propios para mayoristas, con los modelos que elijas. Ninguna lista pública muestra más de 5 unidades, aunque tengas más.':
+    'Um link e QR code próprios para atacadistas, com os modelos que você escolher. Nenhuma lista pública mostra mais de 5 unidades, mesmo tendo mais.',
+  'Configuración → Stock público': 'Configurações → Estoque público',
+  'Cartel de promoción con logo grande y redes': 'Cartaz de promoção com logo maior e redes sociais',
+  'Agrandá el logo a tu gusto y sumá WhatsApp/Instagram/Facebook al cartel.':
+    'Aumente o logo do seu jeito e adicione WhatsApp/Instagram/Facebook ao cartaz.',
+  'Marketing → Cartel de promoción': 'Marketing → Cartaz de promoção',
+
   // Financiamiento — vista de Movimientos (día por día) y filtros.
   'Cartera': 'Carteira de clientes',
   'Último pago': 'Último pagamento',
