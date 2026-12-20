@@ -242,6 +242,20 @@ export default function Ordenes() {
   const [loading, setLoading] = useState(true);
   const [filtroEstado, setFiltroEstado] = useState('todas');
   const [filtroTipo, setFiltroTipo] = useState<'todas' | 'ventas' | 'servicio' | 'financiamiento'>('todas');
+  // Se lee de window (no useSearchParams) para no depender de un Suspense
+  // boundary — mismo criterio que app/servicio-tecnico/page.tsx. Bug real
+  // reportado: al entrar a una orden desde la pestaña "Ventas" y volver, la
+  // pantalla reiniciaba siempre en "Todas" y el vendedor tenía que volver a
+  // elegir la pestaña y bajar de nuevo hasta la orden que buscaba.
+  useEffect(() => {
+    const tipoParam = new URLSearchParams(window.location.search).get('tipo');
+    if (tipoParam === 'ventas' || tipoParam === 'servicio' || tipoParam === 'financiamiento') setFiltroTipo(tipoParam);
+  }, []);
+  const cambiarFiltroTipo = (tipo: 'todas' | 'ventas' | 'servicio' | 'financiamiento') => {
+    setFiltroTipo(tipo);
+    const url = tipo === 'todas' ? '/ordenes' : `/ordenes?tipo=${tipo}`;
+    window.history.replaceState(null, '', url);
+  };
   const [busqueda, setBusqueda] = useState('');
   // Pedido real de un cliente: la pantalla arrancaba mostrando 90 días de
   // órdenes mezcladas, así que las de hoy quedaban perdidas entre miles de
@@ -976,6 +990,23 @@ export default function Ordenes() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ordenes, filtroEstado, filtroFecha, filtroSucursal, filtroTipo, busqueda, canjesPorOrden, fechasEntregaPorOrden]);
 
+  // Misma lógica del bug de arriba: además de la pestaña, al volver de ver
+  // una orden puntual hay que quedar parado en esa misma tarjeta, no arriba
+  // del todo de la lista (si no, "bajar hasta la opción" sigue siendo
+  // tedioso aunque la pestaña ya esté bien seleccionada).
+  const scrollRestaurado = useRef(false);
+  useEffect(() => {
+    if (scrollRestaurado.current || loading) return;
+    const ultimoId = sessionStorage.getItem('ordenes:ultimoId');
+    if (!ultimoId) return;
+    const fila = document.getElementById(`orden-fila-${ultimoId}`);
+    if (fila) {
+      fila.scrollIntoView({ block: 'center' });
+      scrollRestaurado.current = true;
+      sessionStorage.removeItem('ordenes:ultimoId');
+    }
+  }, [loading, filtradas]);
+
   // Con "ver todo el historial" activado (años de órdenes), pintar TODAS las
   // tarjetas de una es lo que hace sentir lenta la pantalla que todo vendedor
   // usa todo el día — mismo patrón de paginado manual que Clientes/Stock. La
@@ -1111,7 +1142,7 @@ export default function Ordenes() {
         {TIPOS.map((tipo) => (
           <button
             key={tipo.id}
-            onClick={() => setFiltroTipo(tipo.id)}
+            onClick={() => cambiarFiltroTipo(tipo.id)}
             className={`shrink-0 rounded-xl px-3 py-2 font-medium ${
               filtroTipo === tipo.id ? 'bg-accent dark:bg-dark-accent text-white' : 'bg-white dark:bg-dark-surface border border-border dark:border-dark-border text-ink dark:text-dark-text'
             }`}
@@ -1584,7 +1615,7 @@ export default function Ordenes() {
                 onClick: () => {
                   setBusqueda('');
                   setFiltroEstado('todas');
-                  setFiltroTipo('todas');
+                  cambiarFiltroTipo('todas');
                   setFiltroFecha('todo');
                 },
               }}
@@ -1653,7 +1684,9 @@ export default function Ordenes() {
                   return (
                     <Link
                       key={o.id}
+                      id={`orden-fila-${o.id}`}
                       href={`/ordenes/${o.id}`}
+                      onClick={() => sessionStorage.setItem('ordenes:ultimoId', o.id)}
                       className="relative overflow-hidden rounded-xl border border-border dark:border-dark-border bg-white dark:bg-dark-surface shadow-card pl-4 pr-4 py-3 flex items-center justify-between gap-3"
                     >
                       <span

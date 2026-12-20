@@ -1749,9 +1749,21 @@ export default function DetalleOrden() {
   return (
     <main className="flex min-h-screen flex-col px-6 py-6 gap-4">
       <header className="flex items-center gap-3">
-        <Link href="/ordenes" className="text-2xl leading-none">
+        <button
+          onClick={() => {
+            // router.back() (no un Link fijo a /ordenes) para volver a la MISMA
+            // url de la que vino el vendedor — con la pestaña (Ventas/Servicio
+            // técnico/Financiamiento), los filtros y la posición en la lista
+            // que tenía puestos, en vez de reiniciar siempre a "Todas" y perder
+            // la búsqueda (bug real reportado: una empleada buscando una venta
+            // puntual tenía que repetir la búsqueda entera cada vez que volvía).
+            if (typeof window !== 'undefined' && window.history.length > 1) router.back();
+            else router.push('/ordenes');
+          }}
+          className="text-2xl leading-none"
+        >
           &larr;
-        </Link>
+        </button>
         <span className="text-lg font-medium mr-auto">
           {t('Orden')}
           {orden?.numero_orden && <span className="text-muted dark:text-dark-text-secondary text-sm font-normal"> {orden.numero_orden}</span>}
