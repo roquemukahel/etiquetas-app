@@ -43,11 +43,19 @@ as $$
       ) order by t.modelo, t.capacidad_gb), '[]'::jsonb)
       from (
         select
-          d.modelo, d.capacidad_gb, d.color, d.estado, d.salud_bateria, d.precio,
+          d.modelo, d.capacidad_gb, d.color, d.estado,
           -- Tope de 5: aunque haya 673 unidades reales, nunca se muestra
           -- más que esto. Se calcula ACÁ (no en el frontend) para que el
           -- número real ni siquiera viaje al navegador del cliente.
+          --
+          -- No se agrupa por salud_bateria/precio: si no, varias unidades
+          -- del mismo modelo/color/estado con batería o precio apenas
+          -- distintos (típico en usados) aparecían como filas separadas,
+          -- cada una con su propio tope de 5, y entre todas terminaban
+          -- revelando más de 5 unidades reales del mismo producto.
           least(count(*), 5) as cantidad,
+          max(d.salud_bateria) as salud_bateria,
+          min(d.precio) as precio,
           min(df.foto_url) as foto_url
         from dispositivos d
         left join lateral (
@@ -60,7 +68,7 @@ as $$
         where d.negocio_id = n.id
           and d.en_stock = true
           and d.mostrar_en_stock_publico = true
-        group by d.modelo, d.capacidad_gb, d.color, d.estado, d.salud_bateria, d.precio
+        group by d.modelo, d.capacidad_gb, d.color, d.estado
       ) t
     )
   )
@@ -99,8 +107,12 @@ as $$
       ) order by t.modelo, t.capacidad_gb), '[]'::jsonb)
       from (
         select
-          d.modelo, d.capacidad_gb, d.color, d.estado, d.salud_bateria, d.precio,
+          d.modelo, d.capacidad_gb, d.color, d.estado,
+          -- Mismo criterio que stock_publico(): no agrupar por
+          -- salud_bateria/precio para que el tope de 5 sea real.
           least(count(*), 5) as cantidad,
+          max(d.salud_bateria) as salud_bateria,
+          min(d.precio) as precio,
           min(df.foto_url) as foto_url
         from dispositivos d
         left join lateral (
@@ -113,7 +125,7 @@ as $$
         where d.negocio_id = n.id
           and d.en_stock = true
           and d.mostrar_en_stock_publico_mayorista = true
-        group by d.modelo, d.capacidad_gb, d.color, d.estado, d.salud_bateria, d.precio
+        group by d.modelo, d.capacidad_gb, d.color, d.estado
       ) t
     )
   )

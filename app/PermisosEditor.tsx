@@ -4,6 +4,17 @@ import { useT } from './lib/idioma';
 import { resumenPermisos } from './lib/resumenPermisos';
 import ToggleSwitch from './ToggleSwitch';
 
+// Fila clickable entera (no solo la barrita), como eran los <label> con
+// checkbox de antes — tocar el texto también tilda/destilda.
+function FilaPermiso({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <div className="flex items-center justify-between gap-3 cursor-pointer" onClick={() => onChange(!checked)}>
+      <span className="text-sm">{label}</span>
+      <ToggleSwitch checked={checked} onChange={onChange} />
+    </div>
+  );
+}
+
 // Mismo bloque de permisos para vendedores y técnicos (comparten las
 // mismas columnas — ver app/lib/actor.ts) para no duplicar este
 // formulario en las dos pantallas de Configuración.
@@ -56,53 +67,55 @@ export default function PermisosEditor({
     <div className="flex flex-col gap-1.5 pt-1">
       <p className="text-xs font-medium text-muted dark:text-dark-text-secondary">{t('Permisos')}</p>
 
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-sm">{t('Administrador (acceso total: Estadísticas, Proveedores, Auditoría y gestión de otros usuarios)')}</span>
-        <ToggleSwitch checked={valor.esAdministrador} onChange={(v) => set('esAdministrador', v)} />
-      </div>
+      <FilaPermiso
+        label={t('Administrador (acceso total: Estadísticas, Proveedores, Auditoría y gestión de otros usuarios)')}
+        checked={valor.esAdministrador}
+        onChange={(v) => set('esAdministrador', v)}
+      />
 
       {!valor.esAdministrador && (
         <div className="flex flex-col gap-1.5 pl-6">
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-sm">{t('Acceso completo (todas las tareas del día a día, pero no Auditoría ni gestión de usuarios)')}</span>
-            <ToggleSwitch checked={valor.accesoCompleto} onChange={(v) => set('accesoCompleto', v)} />
-          </div>
+          <FilaPermiso
+            label={t('Acceso completo (todas las tareas del día a día, pero no Auditoría ni gestión de usuarios)')}
+            checked={valor.accesoCompleto}
+            onChange={(v) => set('accesoCompleto', v)}
+          />
           {!valor.accesoCompleto && (
             <div className="flex flex-col gap-1.5 pl-6">
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm">{t('Puede vender (crear órdenes)')}</span>
-                <ToggleSwitch checked={valor.puedeVender} onChange={(v) => set('puedeVender', v)} />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm">{t('Puede eliminar (órdenes, clientes, stock, canjes, compras)')}</span>
-                <ToggleSwitch checked={valor.puedeEliminar} onChange={(v) => set('puedeEliminar', v)} />
-              </div>
+              <FilaPermiso label={t('Puede vender (crear órdenes)')} checked={valor.puedeVender} onChange={(v) => set('puedeVender', v)} />
+              <FilaPermiso
+                label={t('Puede eliminar (órdenes, clientes, stock, canjes, compras)')}
+                checked={valor.puedeEliminar}
+                onChange={(v) => set('puedeEliminar', v)}
+              />
               {mostrarEliminarDispositivos && (
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm">{t('Puede eliminar dispositivos del stock a mano (sin venderlos)')}</span>
-                  <ToggleSwitch checked={valor.puedeEliminarDispositivos} onChange={(v) => set('puedeEliminarDispositivos', v)} />
-                </div>
+                <FilaPermiso
+                  label={t('Puede eliminar dispositivos del stock a mano (sin venderlos)')}
+                  checked={valor.puedeEliminarDispositivos}
+                  onChange={(v) => set('puedeEliminarDispositivos', v)}
+                />
               )}
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm">{t('Puede agregar dispositivos al stock')}</span>
-                <ToggleSwitch checked={valor.puedeAgregarStock} onChange={(v) => set('puedeAgregarStock', v)} />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm">{t('Puede ver Estadísticas')}</span>
-                <ToggleSwitch checked={valor.puedeVerEstadisticas} onChange={(v) => set('puedeVerEstadisticas', v)} />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm">{t('Puede recibir equipos de Servicio Técnico')}</span>
-                <ToggleSwitch checked={valor.puedeRecibirServicioTecnico} onChange={(v) => set('puedeRecibirServicioTecnico', v)} />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm">{t('Puede gestionar Servicio Técnico (cambiar estado, cobrar, entregar)')}</span>
-                <ToggleSwitch checked={valor.puedeGestionarServicioTecnico} onChange={(v) => set('puedeGestionarServicioTecnico', v)} />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm">{t('Puede crear financiaciones en cuotas y registrar sus pagos')}</span>
-                <ToggleSwitch checked={valor.puedeGestionarFinanciacion} onChange={(v) => set('puedeGestionarFinanciacion', v)} />
-              </div>
+              <FilaPermiso
+                label={t('Puede agregar dispositivos al stock')}
+                checked={valor.puedeAgregarStock}
+                onChange={(v) => set('puedeAgregarStock', v)}
+              />
+              <FilaPermiso label={t('Puede ver Estadísticas')} checked={valor.puedeVerEstadisticas} onChange={(v) => set('puedeVerEstadisticas', v)} />
+              <FilaPermiso
+                label={t('Puede recibir equipos de Servicio Técnico')}
+                checked={valor.puedeRecibirServicioTecnico}
+                onChange={(v) => set('puedeRecibirServicioTecnico', v)}
+              />
+              <FilaPermiso
+                label={t('Puede gestionar Servicio Técnico (cambiar estado, cobrar, entregar)')}
+                checked={valor.puedeGestionarServicioTecnico}
+                onChange={(v) => set('puedeGestionarServicioTecnico', v)}
+              />
+              <FilaPermiso
+                label={t('Puede crear financiaciones en cuotas y registrar sus pagos')}
+                checked={valor.puedeGestionarFinanciacion}
+                onChange={(v) => set('puedeGestionarFinanciacion', v)}
+              />
             </div>
           )}
         </div>
@@ -111,18 +124,21 @@ export default function PermisosEditor({
       {!valor.esAdministrador && mostrarSensibles && (
         <div className="flex flex-col gap-1.5 pl-6 pt-1">
           <p className="text-xs font-medium text-muted dark:text-dark-text-secondary">{t('Acceso a información sensible (apagado por defecto)')}</p>
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-sm">{t('Puede cargar egresos (gastos operativos): ve solo los que cargó, sin categorías de dueños ni Retiro/Ajuste')}</span>
-            <ToggleSwitch checked={valor.puedeCargarEgresos} onChange={(v) => set('puedeCargarEgresos', v)} />
-          </div>
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-sm">{t('Puede registrar pagos a proveedores (sin ver saldos, compras ni precios de compra)')}</span>
-            <ToggleSwitch checked={valor.puedeRegistrarPagosProveedores} onChange={(v) => set('puedeRegistrarPagosProveedores', v)} />
-          </div>
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-sm">{t('Puede ver costos y márgenes (costo y ganancia en Productos, Stock, repuestos, órdenes y demás pantallas)')}</span>
-            <ToggleSwitch checked={valor.puedeVerCostos} onChange={(v) => set('puedeVerCostos', v)} />
-          </div>
+          <FilaPermiso
+            label={t('Puede cargar egresos (gastos operativos): ve solo los que cargó, sin categorías de dueños ni Retiro/Ajuste')}
+            checked={valor.puedeCargarEgresos}
+            onChange={(v) => set('puedeCargarEgresos', v)}
+          />
+          <FilaPermiso
+            label={t('Puede registrar pagos a proveedores (sin ver saldos, compras ni precios de compra)')}
+            checked={valor.puedeRegistrarPagosProveedores}
+            onChange={(v) => set('puedeRegistrarPagosProveedores', v)}
+          />
+          <FilaPermiso
+            label={t('Puede ver costos y márgenes (costo y ganancia en Productos, Stock, repuestos, órdenes y demás pantallas)')}
+            checked={valor.puedeVerCostos}
+            onChange={(v) => set('puedeVerCostos', v)}
+          />
         </div>
       )}
 

@@ -45,7 +45,9 @@ export default function ArmarListasStockPublico() {
   const [loading, setLoading] = useState(true);
   const [errorCarga, setErrorCarga] = useState<string | null>(null);
   const [busqueda, setBusqueda] = useState('');
-  const [guardandoClave, setGuardandoClave] = useState<string | null>(null);
+  // Set (no un string suelto) para que guardar un grupo no reactive por error
+  // los switches de otro grupo que ya estaba guardando en paralelo.
+  const [guardandoClaves, setGuardandoClaves] = useState<Set<string>>(new Set());
 
   const COLUMNAS = 'id, modelo, capacidad_gb, color, estado, mostrar_en_stock_publico, mostrar_en_stock_publico_mayorista';
 
@@ -97,9 +99,13 @@ export default function ArmarListasStockPublico() {
   const alternar = async (g: Grupo, lista: 'minorista' | 'mayorista') => {
     const columna = lista === 'minorista' ? 'mostrar_en_stock_publico' : 'mostrar_en_stock_publico_mayorista';
     const nuevoValor = !g[lista];
-    setGuardandoClave(g.clave);
+    setGuardandoClaves((prev) => new Set(prev).add(g.clave));
     const { error } = await porLotes(g.ids, (lote) => supabase.from('dispositivos').update({ [columna]: nuevoValor }).in('id', lote));
-    setGuardandoClave(null);
+    setGuardandoClaves((prev) => {
+      const siguiente = new Set(prev);
+      siguiente.delete(g.clave);
+      return siguiente;
+    });
     if (error) {
       alert(t('No pudimos guardar:') + ' ' + error.message);
       return;
@@ -168,10 +174,10 @@ export default function ArmarListasStockPublico() {
                   </div>
                 </div>
                 <div className="w-20 flex justify-center">
-                  <ToggleSwitch checked={g.minorista} disabled={guardandoClave === g.clave} onChange={() => alternar(g, 'minorista')} />
+                  <ToggleSwitch checked={g.minorista} disabled={guardandoClaves.has(g.clave)} onChange={() => alternar(g, 'minorista')} />
                 </div>
                 <div className="w-20 flex justify-center">
-                  <ToggleSwitch checked={g.mayorista} disabled={guardandoClave === g.clave} onChange={() => alternar(g, 'mayorista')} />
+                  <ToggleSwitch checked={g.mayorista} disabled={guardandoClaves.has(g.clave)} onChange={() => alternar(g, 'mayorista')} />
                 </div>
               </div>
             );

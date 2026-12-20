@@ -218,7 +218,7 @@ export default function CartelPromocion() {
         <p className="text-6xl font-display font-bold text-accent dark:text-dark-accent print:text-ink leading-none">{titulo || '—'}</p>
         {texto && <p className="text-2xl max-w-lg">{texto}</p>}
         {vigencia && <p className="text-sm text-muted dark:text-dark-text-secondary print:text-ink">{t('Válido hasta')} {vigencia}</p>}
-        {negocio?.telefono && <p className="text-sm text-muted dark:text-dark-text-secondary print:text-ink mt-2">{negocio.telefono}</p>}
+        {negocio?.telefono && !mostrarWhatsapp && <p className="text-sm text-muted dark:text-dark-text-secondary print:text-ink mt-2">{negocio.telefono}</p>}
 
         {(mostrarWhatsapp || mostrarInstagramCartel || mostrarFacebookCartel) && (
           <div className="flex items-center gap-4 text-sm text-muted dark:text-dark-text-secondary print:text-ink">
