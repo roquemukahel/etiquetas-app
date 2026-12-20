@@ -242,26 +242,41 @@ export default function Ordenes() {
   const [loading, setLoading] = useState(true);
   const [filtroEstado, setFiltroEstado] = useState('todas');
   const [filtroTipo, setFiltroTipo] = useState<'todas' | 'ventas' | 'servicio' | 'financiamiento'>('todas');
-  // Se lee de window (no useSearchParams) para no depender de un Suspense
-  // boundary — mismo criterio que app/servicio-tecnico/page.tsx. Bug real
-  // reportado: al entrar a una orden desde la pestaña "Ventas" y volver, la
-  // pantalla reiniciaba siempre en "Todas" y el vendedor tenía que volver a
-  // elegir la pestaña y bajar de nuevo hasta la orden que buscaba.
-  useEffect(() => {
-    const tipoParam = new URLSearchParams(window.location.search).get('tipo');
-    if (tipoParam === 'ventas' || tipoParam === 'servicio' || tipoParam === 'financiamiento') setFiltroTipo(tipoParam);
-  }, []);
-  const cambiarFiltroTipo = (tipo: 'todas' | 'ventas' | 'servicio' | 'financiamiento') => {
-    setFiltroTipo(tipo);
-    const url = tipo === 'todas' ? '/ordenes' : `/ordenes?tipo=${tipo}`;
-    window.history.replaceState(null, '', url);
-  };
   const [busqueda, setBusqueda] = useState('');
   // Pedido real de un cliente: la pantalla arrancaba mostrando 90 días de
   // órdenes mezcladas, así que las de hoy quedaban perdidas entre miles de
   // otras — el filtro rápido de fecha arranca en "Hoy" (con "Todos los
   // días" a mano para volver al comportamiento de siempre).
   const [filtroFecha, setFiltroFecha] = useState<'hoy' | 'ayer' | 'semana' | 'mes' | 'todo'>('hoy');
+  // Se lee de window (no useSearchParams) para no depender de un Suspense
+  // boundary — mismo criterio que app/servicio-tecnico/page.tsx. Bug real
+  // reportado: al entrar a una orden desde la pestaña "Ventas" y volver, la
+  // pantalla reiniciaba siempre en "Todas"/"Hoy" y el vendedor tenía que
+  // volver a elegir la pestaña, el rango de fecha, y bajar de nuevo hasta
+  // la orden que buscaba. Los dos filtros viajan en la URL para que
+  // router.back() los restaure tal cual estaban.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tipoParam = params.get('tipo');
+    const fechaParam = params.get('fecha');
+    if (tipoParam === 'ventas' || tipoParam === 'servicio' || tipoParam === 'financiamiento') setFiltroTipo(tipoParam);
+    if (fechaParam === 'ayer' || fechaParam === 'semana' || fechaParam === 'mes' || fechaParam === 'todo') setFiltroFecha(fechaParam);
+  }, []);
+  const actualizarUrl = (tipo: 'todas' | 'ventas' | 'servicio' | 'financiamiento', fecha: 'hoy' | 'ayer' | 'semana' | 'mes' | 'todo') => {
+    const params = new URLSearchParams();
+    if (tipo !== 'todas') params.set('tipo', tipo);
+    if (fecha !== 'hoy') params.set('fecha', fecha);
+    const query = params.toString();
+    window.history.replaceState(null, '', query ? `/ordenes?${query}` : '/ordenes');
+  };
+  const cambiarFiltroTipo = (tipo: 'todas' | 'ventas' | 'servicio' | 'financiamiento') => {
+    setFiltroTipo(tipo);
+    actualizarUrl(tipo, filtroFecha);
+  };
+  const cambiarFiltroFecha = (fecha: 'hoy' | 'ayer' | 'semana' | 'mes' | 'todo') => {
+    setFiltroFecha(fecha);
+    actualizarUrl(filtroTipo, fecha);
+  };
   // Reparados/Cancelados empiezan colapsados — antes, con varias reparaciones
   // pendientes de cobrar, esos bloques empujaban las órdenes de hoy varias
   // pantallas hacia abajo.
@@ -1181,7 +1196,7 @@ export default function Ordenes() {
           ).map((op) => (
             <button
               key={op.id}
-              onClick={() => setFiltroFecha(op.id)}
+              onClick={() => cambiarFiltroFecha(op.id)}
               className={`shrink-0 rounded-full px-3 py-1.5 font-medium ${
                 filtroFecha === op.id ? 'bg-ink dark:bg-dark-text text-white dark:text-dark-bg' : 'border border-border dark:border-dark-border'
               }`}
@@ -1607,7 +1622,7 @@ export default function Ordenes() {
                 !historialCompleto && busqueda.trim() !== ''
                   ? { label: cargandoHistorial ? t('Cargando…') : t('Buscar en todo el historial'), onClick: verHistorialCompleto }
                   : filtroFecha === 'hoy'
-                    ? { label: t('Ver todos los días'), onClick: () => setFiltroFecha('todo') }
+                    ? { label: t('Ver todos los días'), onClick: () => cambiarFiltroFecha('todo') }
                     : undefined
               }
               accionSecundaria={{
@@ -1615,8 +1630,9 @@ export default function Ordenes() {
                 onClick: () => {
                   setBusqueda('');
                   setFiltroEstado('todas');
-                  cambiarFiltroTipo('todas');
+                  setFiltroTipo('todas');
                   setFiltroFecha('todo');
+                  actualizarUrl('todas', 'todo');
                 },
               }}
             />
@@ -1627,7 +1643,7 @@ export default function Ordenes() {
               tamano="sm"
               titulo={t('Todavía no hay órdenes hoy')}
               descripcion={t('Cuando se cargue la primera venta o cobro del día, va a aparecer acá.')}
-              accionPrimaria={{ label: t('Ver todos los días'), onClick: () => setFiltroFecha('todo') }}
+              accionPrimaria={{ label: t('Ver todos los días'), onClick: () => cambiarFiltroFecha('todo') }}
             />
           )}
 
