@@ -253,8 +253,9 @@ export default function Ordenes() {
   // reportado: al entrar a una orden desde la pestaña "Ventas" y volver, la
   // pantalla reiniciaba siempre en "Todas"/"Hoy" y el vendedor tenía que
   // volver a elegir la pestaña, el rango de fecha, y bajar de nuevo hasta
-  // la orden que buscaba. Los dos filtros viajan en la URL para que
-  // router.back() los restaure tal cual estaban.
+  // la orden que buscaba. Los tres filtros (tipo, fecha y si se pidió ver
+  // todo el historial) viajan en la URL para que router.back() los
+  // restaure tal cual estaban.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const tipoParam = params.get('tipo');
@@ -262,20 +263,25 @@ export default function Ordenes() {
     if (tipoParam === 'ventas' || tipoParam === 'servicio' || tipoParam === 'financiamiento') setFiltroTipo(tipoParam);
     if (fechaParam === 'ayer' || fechaParam === 'semana' || fechaParam === 'mes' || fechaParam === 'todo') setFiltroFecha(fechaParam);
   }, []);
-  const actualizarUrl = (tipo: 'todas' | 'ventas' | 'servicio' | 'financiamiento', fecha: 'hoy' | 'ayer' | 'semana' | 'mes' | 'todo') => {
+  const actualizarUrl = (
+    tipo: 'todas' | 'ventas' | 'servicio' | 'financiamiento',
+    fecha: 'hoy' | 'ayer' | 'semana' | 'mes' | 'todo',
+    historial: boolean
+  ) => {
     const params = new URLSearchParams();
     if (tipo !== 'todas') params.set('tipo', tipo);
     if (fecha !== 'hoy') params.set('fecha', fecha);
+    if (historial) params.set('historial', '1');
     const query = params.toString();
     window.history.replaceState(null, '', query ? `/ordenes?${query}` : '/ordenes');
   };
   const cambiarFiltroTipo = (tipo: 'todas' | 'ventas' | 'servicio' | 'financiamiento') => {
     setFiltroTipo(tipo);
-    actualizarUrl(tipo, filtroFecha);
+    actualizarUrl(tipo, filtroFecha, historialCompleto);
   };
   const cambiarFiltroFecha = (fecha: 'hoy' | 'ayer' | 'semana' | 'mes' | 'todo') => {
     setFiltroFecha(fecha);
-    actualizarUrl(filtroTipo, fecha);
+    actualizarUrl(filtroTipo, fecha, historialCompleto);
   };
   // Reparados/Cancelados empiezan colapsados — antes, con varias reparaciones
   // pendientes de cobrar, esos bloques empujaban las órdenes de hoy varias
@@ -448,6 +454,7 @@ export default function Ordenes() {
     setCargandoHistorial(true);
     await cargar(true);
     setCargandoHistorial(false);
+    actualizarUrl(filtroTipo, filtroFecha, true);
   };
 
   const cargarFinanciamiento = async () => {
@@ -573,7 +580,12 @@ export default function Ordenes() {
   }, [filtroTipo, vistaFinanciamiento]);
 
   useEffect(() => {
-    cargar();
+    // Si se volvió con "?historial=1" (se había pedido "ver todo el
+    // historial" antes de entrar a una orden vieja), se trae todo de una,
+    // para no mostrar "no encontramos resultados" mientras se recupera el
+    // filtro de fecha pero la lista sigue acotada a los últimos 90 días.
+    const pedirTodoElHistorial = new URLSearchParams(window.location.search).get('historial') === '1';
+    cargar(pedirTodoElHistorial);
   }, []);
 
   useEffect(() => {
@@ -1632,7 +1644,7 @@ export default function Ordenes() {
                   setFiltroEstado('todas');
                   setFiltroTipo('todas');
                   setFiltroFecha('todo');
-                  actualizarUrl('todas', 'todo');
+                  actualizarUrl('todas', 'todo', historialCompleto);
                 },
               }}
             />
