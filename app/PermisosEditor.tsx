@@ -2,6 +2,7 @@
 
 import { useT } from './lib/idioma';
 import { resumenPermisos } from './lib/resumenPermisos';
+import ToggleSwitch from './ToggleSwitch';
 
 // Mismo bloque de permisos para vendedores y técnicos (comparten las
 // mismas columnas — ver app/lib/actor.ts) para no duplicar este
@@ -55,103 +56,53 @@ export default function PermisosEditor({
     <div className="flex flex-col gap-1.5 pt-1">
       <p className="text-xs font-medium text-muted dark:text-dark-text-secondary">{t('Permisos')}</p>
 
-      <label className="flex items-center gap-2 cursor-pointer">
-        <input
-          type="checkbox"
-          checked={valor.esAdministrador}
-          onChange={(e) => set('esAdministrador', e.target.checked)}
-          className="h-4 w-4 accent-ink"
-        />
+      <div className="flex items-center justify-between gap-3">
         <span className="text-sm">{t('Administrador (acceso total: Estadísticas, Proveedores, Auditoría y gestión de otros usuarios)')}</span>
-      </label>
+        <ToggleSwitch checked={valor.esAdministrador} onChange={(v) => set('esAdministrador', v)} />
+      </div>
 
       {!valor.esAdministrador && (
         <div className="flex flex-col gap-1.5 pl-6">
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={valor.accesoCompleto}
-              onChange={(e) => set('accesoCompleto', e.target.checked)}
-              className="h-4 w-4 accent-ink"
-            />
+          <div className="flex items-center justify-between gap-3">
             <span className="text-sm">{t('Acceso completo (todas las tareas del día a día, pero no Auditoría ni gestión de usuarios)')}</span>
-          </label>
+            <ToggleSwitch checked={valor.accesoCompleto} onChange={(v) => set('accesoCompleto', v)} />
+          </div>
           {!valor.accesoCompleto && (
             <div className="flex flex-col gap-1.5 pl-6">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={valor.puedeVender}
-                  onChange={(e) => set('puedeVender', e.target.checked)}
-                  className="h-4 w-4 accent-ink"
-                />
+              <div className="flex items-center justify-between gap-3">
                 <span className="text-sm">{t('Puede vender (crear órdenes)')}</span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={valor.puedeEliminar}
-                  onChange={(e) => set('puedeEliminar', e.target.checked)}
-                  className="h-4 w-4 accent-ink"
-                />
+                <ToggleSwitch checked={valor.puedeVender} onChange={(v) => set('puedeVender', v)} />
+              </div>
+              <div className="flex items-center justify-between gap-3">
                 <span className="text-sm">{t('Puede eliminar (órdenes, clientes, stock, canjes, compras)')}</span>
-              </label>
+                <ToggleSwitch checked={valor.puedeEliminar} onChange={(v) => set('puedeEliminar', v)} />
+              </div>
               {mostrarEliminarDispositivos && (
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={valor.puedeEliminarDispositivos}
-                    onChange={(e) => set('puedeEliminarDispositivos', e.target.checked)}
-                    className="h-4 w-4 accent-ink"
-                  />
+                <div className="flex items-center justify-between gap-3">
                   <span className="text-sm">{t('Puede eliminar dispositivos del stock a mano (sin venderlos)')}</span>
-                </label>
+                  <ToggleSwitch checked={valor.puedeEliminarDispositivos} onChange={(v) => set('puedeEliminarDispositivos', v)} />
+                </div>
               )}
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={valor.puedeAgregarStock}
-                  onChange={(e) => set('puedeAgregarStock', e.target.checked)}
-                  className="h-4 w-4 accent-ink"
-                />
+              <div className="flex items-center justify-between gap-3">
                 <span className="text-sm">{t('Puede agregar dispositivos al stock')}</span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={valor.puedeVerEstadisticas}
-                  onChange={(e) => set('puedeVerEstadisticas', e.target.checked)}
-                  className="h-4 w-4 accent-ink"
-                />
+                <ToggleSwitch checked={valor.puedeAgregarStock} onChange={(v) => set('puedeAgregarStock', v)} />
+              </div>
+              <div className="flex items-center justify-between gap-3">
                 <span className="text-sm">{t('Puede ver Estadísticas')}</span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={valor.puedeRecibirServicioTecnico}
-                  onChange={(e) => set('puedeRecibirServicioTecnico', e.target.checked)}
-                  className="h-4 w-4 accent-ink"
-                />
+                <ToggleSwitch checked={valor.puedeVerEstadisticas} onChange={(v) => set('puedeVerEstadisticas', v)} />
+              </div>
+              <div className="flex items-center justify-between gap-3">
                 <span className="text-sm">{t('Puede recibir equipos de Servicio Técnico')}</span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={valor.puedeGestionarServicioTecnico}
-                  onChange={(e) => set('puedeGestionarServicioTecnico', e.target.checked)}
-                  className="h-4 w-4 accent-ink"
-                />
+                <ToggleSwitch checked={valor.puedeRecibirServicioTecnico} onChange={(v) => set('puedeRecibirServicioTecnico', v)} />
+              </div>
+              <div className="flex items-center justify-between gap-3">
                 <span className="text-sm">{t('Puede gestionar Servicio Técnico (cambiar estado, cobrar, entregar)')}</span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={valor.puedeGestionarFinanciacion}
-                  onChange={(e) => set('puedeGestionarFinanciacion', e.target.checked)}
-                  className="h-4 w-4 accent-ink"
-                />
+                <ToggleSwitch checked={valor.puedeGestionarServicioTecnico} onChange={(v) => set('puedeGestionarServicioTecnico', v)} />
+              </div>
+              <div className="flex items-center justify-between gap-3">
                 <span className="text-sm">{t('Puede crear financiaciones en cuotas y registrar sus pagos')}</span>
-              </label>
+                <ToggleSwitch checked={valor.puedeGestionarFinanciacion} onChange={(v) => set('puedeGestionarFinanciacion', v)} />
+              </div>
             </div>
           )}
         </div>
@@ -160,18 +111,18 @@ export default function PermisosEditor({
       {!valor.esAdministrador && mostrarSensibles && (
         <div className="flex flex-col gap-1.5 pl-6 pt-1">
           <p className="text-xs font-medium text-muted dark:text-dark-text-secondary">{t('Acceso a información sensible (apagado por defecto)')}</p>
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={valor.puedeCargarEgresos} onChange={(e) => set('puedeCargarEgresos', e.target.checked)} className="h-4 w-4 accent-ink" />
+          <div className="flex items-center justify-between gap-3">
             <span className="text-sm">{t('Puede cargar egresos (gastos operativos): ve solo los que cargó, sin categorías de dueños ni Retiro/Ajuste')}</span>
-          </label>
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={valor.puedeRegistrarPagosProveedores} onChange={(e) => set('puedeRegistrarPagosProveedores', e.target.checked)} className="h-4 w-4 accent-ink" />
+            <ToggleSwitch checked={valor.puedeCargarEgresos} onChange={(v) => set('puedeCargarEgresos', v)} />
+          </div>
+          <div className="flex items-center justify-between gap-3">
             <span className="text-sm">{t('Puede registrar pagos a proveedores (sin ver saldos, compras ni precios de compra)')}</span>
-          </label>
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={valor.puedeVerCostos} onChange={(e) => set('puedeVerCostos', e.target.checked)} className="h-4 w-4 accent-ink" />
+            <ToggleSwitch checked={valor.puedeRegistrarPagosProveedores} onChange={(v) => set('puedeRegistrarPagosProveedores', v)} />
+          </div>
+          <div className="flex items-center justify-between gap-3">
             <span className="text-sm">{t('Puede ver costos y márgenes (costo y ganancia en Productos, Stock, repuestos, órdenes y demás pantallas)')}</span>
-          </label>
+            <ToggleSwitch checked={valor.puedeVerCostos} onChange={(v) => set('puedeVerCostos', v)} />
+          </div>
         </div>
       )}
 
